@@ -1,0 +1,12 @@
+# 发布产物
+releases/
+*.exe
+*.sha256
+
+# 系统
+Thumbs.db
+Desktop.ini
+
+# 编辑器
+.vscode/
+*.sublime-*

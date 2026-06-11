@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "compatible_exe_versions": ">=1.0.0",
+    "last_updated": "2026-06-15",
+    "entry_count": 1,
+    "source_url": "https://raw.githubusercontent.com/ice/tia-helper/main/kb/knowledge_base.json"
+  },
+  "entries": [
+    {
+      "id": "KB-001",
+      "category": "license",
+      "title_cn": "ALM 许可证管理器无法启动（KB5058411 冲突）",
+      "symptom_cn": "打开博图时提示「Automation License Manager Service has not been started」，许可证无法识别",
+      "symptom_short": "ALM服务无法启动",
+      "symptom_keywords": [
+        "ALM", "License Manager", "not started", "has not been started",
+        "许可证", "授权", "Automation License Manager", "服务未启动"
+      ],
+      "applicable_os": ["Win11 24H2"],
+      "applicable_tia": ["V16", "V17", "V18", "V19"],
+      "alm_versions_affected": ["≤ 6.2 SP2"],
+      "root_cause_cn": "2025年5月微软KB5058411更新修改了Windows证书存储的访问方式。西门子ALM 6.2 SP2及更早版本的内部实现依赖旧的证书访问接口，导致ALM服务启动时崩溃。这不是'服务没启动'的问题，是'启动后因证书冲突崩溃'的问题。",
+      "root_cause_technical": "KB5058411 modifies Windows certificate store access APIs. ALM ≤ 6.2 SP2 statically links against the old API surface. On service start, ALM calls the deprecated certificate access path, receives unexpected return codes, and terminates with an unhandled exception.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "SIOS 下载需要西门子账号认证，无法自动下载。工具可自动检测版本并引导用户手动下载。",
+      "fix_type": "manual_download",
+      "fix_summary_cn": "升级 Automation License Manager 到 6.2 SP4 或 SP5",
+      "fix_steps_cn": [
+        {"step": 1, "action": "打开西门子工业支持网站", "detail": "在浏览器中访问 SIOS（工业在线支持）", "url": "https://support.industry.siemens.com/cs/document/109989503"},
+        {"step": 2, "action": "登录西门子账号", "detail": "如没有账号，点击'注册'。需要提供公司邮箱或学校邮箱。"},
+        {"step": 3, "action": "搜索下载编号 109989503", "detail": "在页面顶部搜索框中输入 109989503，点击搜索结果中的「Automation License Manager V6.2 SP5」"},
+        {"step": 4, "action": "下载 ALM 6.2 SP5", "detail": "文件约 200MB，下载后关闭所有西门子软件（包括博图、WinCC、StartDrive 等）"},
+        {"step": 5, "action": "安装 ALM 升级包", "detail": "双击下载的文件，按照安装向导操作。安装过程约 2-3 分钟。"},
+        {"step": 6, "action": "重启电脑", "detail": "安装完成后必须重启，否则服务仍使用旧版本。"},
+        {"step": 7, "action": "验证修复", "detail": "重启后打开博图安装助手，重新运行系统环境诊断，确认 ALM 版本显示为 6.2 SP4 或 SP5。"}
+      ],
+      "siemens_download_id": "109989503",
+      "siemens_article_url": "https://support.industry.siemens.com/cs/document/109989503",
+      "severity": "critical",
+      "detection_method": "auto",
+      "detection_logic": "check_alm_version AND check_kb5058411_installed AND check_os_version >= Win11_24H2",
+      "references": [
+        {"title": "西门子官方：ALM 6.2 SP5 下载", "url": "https://support.industry.siemens.com/cs/document/109989503", "lang": "zh"},
+        {"title": "微软 KB5058411 更新说明", "url": "https://support.microsoft.com/help/5058411", "lang": "en"}
+      ],
+      "date_added": "2026-06-01",
+      "date_verified": "2026-06-10",
+      "verified_by": "ice（实测 Win11 24H2 + 博图V16 + ALM 6.2 SP5 修复成功）"
+    }
+  ]
+}

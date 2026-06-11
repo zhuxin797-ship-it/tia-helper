@@ -1,0 +1,116 @@
+{
+  "project": "TIA-Helper (博图安装助手)",
+  "version": "1.0",
+  "last_updated": "2026-06-11T23:06:00+08:00",
+  "evolution_log": [
+    {
+      "date": "2026-06-11T21:45:00+08:00",
+      "event": "项目启动",
+      "decision": "确认四层漏斗架构（环境快照→一键修复→疑难杂症查询→兜底引导）",
+      "reason": "面向A/B/C三类用户的分层诊断+修复需求",
+      "source": "xiaohua方案 + guanli交叉审核"
+    },
+    {
+      "date": "2026-06-11T21:48:00+08:00",
+      "event": "技术方案交叉审核完成",
+      "decision": "1项🔴（ALM版本兼容检测缺失）+ 7项🟡 + 3项🟢 + 2项🔵，全部采纳",
+      "reason": "KB5058411的根因是ALM版本不兼容而非服务未启动；PS2EXE替代IExpress",
+      "source": "guanli交叉审核 → xiaohua确认采纳"
+    },
+    {
+      "date": "2026-06-11T21:51:00+08:00",
+      "event": "项目隔离决策",
+      "decision": "TIA-Helper独立目录 D:\\hana work\\TIA-Helper\\，与PLC知识库完全正交",
+      "reason": "防止项目间记忆/知识库/Agent管线污染",
+      "source": "ice指令 + guanli目录结构建议"
+    },
+    {
+      "date": "2026-06-11T22:02:00+08:00",
+      "event": "Claude Code盲审完成",
+      "decision": "与管理审核高度收敛，2条微调吸收",
+      "reason": "独立验证方案正确性",
+      "source": "v2审核文档 → Claude Code盲审"
+    },
+    {
+      "date": "2026-06-11T22:30:00+08:00",
+      "event": "U盘现场场景确认",
+      "decision": "v1.0不改（当前行为够用），v1.1加入便携模式（检测可移动介质→日志写回U盘→写保护降级）",
+      "reason": "ice补充工厂师傅U盘装机场景，刚需程度升级",
+      "source": "ice补充 + guanli/hanako/xiaohua场景分析"
+    },
+    {
+      "date": "2026-06-11T22:36:00+08:00",
+      "event": "产品策略审核文档 v3 生成",
+      "decision": "7个审核维度（产品定位/商业化/品牌运营/U盘便携/知识库增长/风险对冲/新视角）",
+      "reason": "v2审技术（做对了吗）→ v3审产品策略（怎么推+怎么活）",
+      "source": "guanli产出 → 喂Claude Code做外部验证"
+    },
+    {
+      "date": "2026-06-11T22:45:00+08:00",
+      "event": "三人共识策略方案 v1.0 生成",
+      "decision": "商业化分阶段Open Core / 品牌运营三渠道+补充 / 风险矩阵合并为8项 / 三年关键决策4项",
+      "reason": "三人消化v3第7节后形成可执行手册",
+      "source": "guanli + hanako + xiaohua 交叉审核共识"
+    },
+    {
+      "date": "2026-06-11T23:06:00+08:00",
+      "event": "记忆体系隔离 + v3深度学习融合",
+      "decision": "建立 .agents\\memory\\ 独立目录；shared_memory_notes.md升级为v1.1融合版；pin_memory精简为一条索引；evolution_tracker.json新建",
+      "reason": "ice要求项目记忆隔离不污染；v3第7节交叉审核结论与三人共识方案深度融合",
+      "source": "ice指令 + guanli深度交叉融合分析"
+    }
+  ],
+  "key_decisions_active": [
+    {
+      "id": "KD-001",
+      "decision": "知识库内容永远不收费",
+      "type": "铁律",
+      "source": "v3第7节 交叉审核结论",
+      "rationale": "一旦修复方案要付费才能看，社区信任不可逆崩塌"
+    },
+    {
+      "id": "KD-002",
+      "decision": "v1.0-v1.5保持个人项目模式",
+      "type": "战略",
+      "source": "v3第7节 G.新视角",
+      "rationale": "快速迭代方向可控；v1.5前从活跃Issue提交者中培养≥1核心贡献者"
+    },
+    {
+      "id": "KD-003",
+      "decision": "不要提前选边（独立产品 vs 西门子生态）",
+      "type": "战略",
+      "source": "v3第7节 G.新视角",
+      "rationale": "让市场来选；保持与西门子对话选项；不攻击官方"
+    },
+    {
+      "id": "KD-004",
+      "decision": "至少12个月内不扩展品类",
+      "type": "铁律",
+      "source": "v3第7节 G.新视角",
+      "rationale": "安装助手→巡检助手→项目诊断是危险的诱惑；把安装问题打穿打透"
+    },
+    {
+      "id": "KD-005",
+      "decision": "知识库v1.0内置，v1.1分离更新通道",
+      "type": "架构",
+      "source": "三人共识策略方案",
+      "rationale": "降低KB更新对Release版本的耦合"
+    },
+    {
+      "id": "KD-006",
+      "decision": "v1.0发布时同步注册商标",
+      "type": "运营",
+      "source": "三人共识策略方案",
+      "rationale": "~300元防抢注，品牌搜索结果即资产"
+    }
+  ],
+  "architecture_constants": {
+    "ps_version": "5.1",
+    "packager": "PS2EXE",
+    "gui": "WinForms",
+    "encoding": "UTF-8 with BOM",
+    "data_dir": "%APPDATA%\\博图安装助手\\",
+    "backup_dir": "%USERPROFILE%\\Documents\\博图助手备份\\",
+    "update_chain": "GitHub → Gitee → 静默跳过（5秒超时）"
+  }
+}

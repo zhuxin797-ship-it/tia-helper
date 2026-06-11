@@ -1,0 +1,11 @@
+# 博图安装助手 版本文件
+# 解析规则：忽略 # 开头和空行，KEY=VALUE 格式
+
+VERSION=1.0.0
+RELEASE_DATE=2026-06-15
+DOWNLOAD_URL=https://github.com/ice/tia-helper/releases/download/v1.0.0/TIAHelper.exe
+MIRROR_URL=https://gitee.com/ice/tia-helper/releases/download/v1.0.0/TIAHelper.exe
+RELEASE_NOTES_CN=首个公开版本：KB5058411专项检测 / ALM版本升级引导 / 一键修复6项常见安装问题
+MIN_KB_VERSION=1
+FORCE_UPDATE=false
+FORCE_DOWNGRADE=false
