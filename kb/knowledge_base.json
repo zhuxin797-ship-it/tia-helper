@@ -1,9 +1,9 @@
-{
+﻿{
   "meta": {
     "schema_version": "1.0",
     "compatible_exe_versions": ">=1.0.0",
-    "last_updated": "2026-06-15",
-    "entry_count": 1,
+    "last_updated": "2026-06-13",
+    "entry_count": 20,
     "source_url": "https://raw.githubusercontent.com/ice/tia-helper/main/kb/knowledge_base.json"
   },
   "entries": [
@@ -14,12 +14,27 @@
       "symptom_cn": "打开博图时提示「Automation License Manager Service has not been started」，许可证无法识别",
       "symptom_short": "ALM服务无法启动",
       "symptom_keywords": [
-        "ALM", "License Manager", "not started", "has not been started",
-        "许可证", "授权", "Automation License Manager", "服务未启动"
+        "ALM",
+        "License Manager",
+        "not started",
+        "has not been started",
+        "许可证",
+        "授权",
+        "Automation License Manager",
+        "服务未启动"
       ],
-      "applicable_os": ["Win11 24H2"],
-      "applicable_tia": ["V16", "V17", "V18", "V19"],
-      "alm_versions_affected": ["≤ 6.2 SP2"],
+      "applicable_os": [
+        "Win11 24H2"
+      ],
+      "applicable_tia": [
+        "V16",
+        "V17",
+        "V18",
+        "V19"
+      ],
+      "alm_versions_affected": [
+        "≤ 6.2 SP2"
+      ],
       "root_cause_cn": "2025年5月微软KB5058411更新修改了Windows证书存储的访问方式。西门子ALM 6.2 SP2及更早版本的内部实现依赖旧的证书访问接口，导致ALM服务启动时崩溃。这不是'服务没启动'的问题，是'启动后因证书冲突崩溃'的问题。",
       "root_cause_technical": "KB5058411 modifies Windows certificate store access APIs. ALM ≤ 6.2 SP2 statically links against the old API surface. On service start, ALM calls the deprecated certificate access path, receives unexpected return codes, and terminates with an unhandled exception.",
       "is_auto_fixable": false,
@@ -27,26 +42,1734 @@
       "fix_type": "manual_download",
       "fix_summary_cn": "升级 Automation License Manager 到 6.2 SP4 或 SP5",
       "fix_steps_cn": [
-        {"step": 1, "action": "打开西门子工业支持网站", "detail": "在浏览器中访问 SIOS（工业在线支持）", "url": "https://support.industry.siemens.com/cs/document/109989503"},
-        {"step": 2, "action": "登录西门子账号", "detail": "如没有账号，点击'注册'。需要提供公司邮箱或学校邮箱。"},
-        {"step": 3, "action": "搜索下载编号 109989503", "detail": "在页面顶部搜索框中输入 109989503，点击搜索结果中的「Automation License Manager V6.2 SP5」"},
-        {"step": 4, "action": "下载 ALM 6.2 SP5", "detail": "文件约 200MB，下载后关闭所有西门子软件（包括博图、WinCC、StartDrive 等）"},
-        {"step": 5, "action": "安装 ALM 升级包", "detail": "双击下载的文件，按照安装向导操作。安装过程约 2-3 分钟。"},
-        {"step": 6, "action": "重启电脑", "detail": "安装完成后必须重启，否则服务仍使用旧版本。"},
-        {"step": 7, "action": "验证修复", "detail": "重启后打开博图安装助手，重新运行系统环境诊断，确认 ALM 版本显示为 6.2 SP4 或 SP5。"}
+        {
+          "step": 1,
+          "action": "打开西门子工业支持网站",
+          "detail": "在浏览器中访问 SIOS（工业在线支持）",
+          "url": "https://support.industry.siemens.com/cs/document/109989503"
+        },
+        {
+          "step": 2,
+          "action": "登录西门子账号",
+          "detail": "如没有账号，点击'注册'。需要提供公司邮箱或学校邮箱。"
+        },
+        {
+          "step": 3,
+          "action": "搜索下载编号 109989503",
+          "detail": "在页面顶部搜索框中输入 109989503，点击搜索结果中的「Automation License Manager V6.2 SP5」"
+        },
+        {
+          "step": 4,
+          "action": "下载 ALM 6.2 SP5",
+          "detail": "文件约 200MB，下载后关闭所有西门子软件（包括博图、WinCC、StartDrive 等）"
+        },
+        {
+          "step": 5,
+          "action": "安装 ALM 升级包",
+          "detail": "双击下载的文件，按照安装向导操作。安装过程约 2-3 分钟。"
+        },
+        {
+          "step": 6,
+          "action": "重启电脑",
+          "detail": "安装完成后必须重启，否则服务仍使用旧版本。"
+        },
+        {
+          "step": 7,
+          "action": "验证修复",
+          "detail": "重启后打开博图安装助手，重新运行系统环境诊断，确认 ALM 版本显示为 6.2 SP4 或 SP5。"
+        }
       ],
+      "fix_steps_en": [],
       "siemens_download_id": "109989503",
       "siemens_article_url": "https://support.industry.siemens.com/cs/document/109989503",
       "severity": "critical",
       "detection_method": "auto",
       "detection_logic": "check_alm_version AND check_kb5058411_installed AND check_os_version >= Win11_24H2",
       "references": [
-        {"title": "西门子官方：ALM 6.2 SP5 下载", "url": "https://support.industry.siemens.com/cs/document/109989503", "lang": "zh"},
-        {"title": "微软 KB5058411 更新说明", "url": "https://support.microsoft.com/help/5058411", "lang": "en"}
+        {
+          "title": "西门子官方：ALM 6.2 SP5 下载",
+          "url": "https://support.industry.siemens.com/cs/document/109989503",
+          "lang": "zh"
+        },
+        {
+          "title": "微软 KB5058411 更新说明",
+          "url": "https://support.microsoft.com/help/5058411",
+          "lang": "en"
+        }
       ],
       "date_added": "2026-06-01",
       "date_verified": "2026-06-10",
       "verified_by": "ice（实测 Win11 24H2 + 博图V16 + ALM 6.2 SP5 修复成功）"
+    },
+    {
+      "id": "KB-002",
+      "category": "installation",
+      "title_cn": "PendingFileRenameOperations 阻塞安装",
+      "symptom_cn": "安装博图时提示「重启后继续」，但重启后仍然显示相同提示，安装无法继续",
+      "symptom_short": "重启后继续提示阻塞",
+      "symptom_keywords": [
+        "重启后继续",
+        "PendingFileRenameOperations",
+        "pending rename",
+        "安装被阻塞",
+        "重启无效",
+        "安装卡住"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "alm_versions_affected": [],
+      "root_cause_cn": "系统注册表 HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Session Manager 中存在残留的 PendingFileRenameOperations 记录。上次安装中断后，系统标记了待处理文件操作但未成功执行，每次重启时安装程序检测到该记录，误认为还未重启完成，导致安装死循环。",
+      "root_cause_technical": "Windows Setup API checks PendingFileRenameOperations before allowing new MSI-based installations. Stale entries from a previously aborted TIA Portal installation prevent the next setup from proceeding past the reboot detection gate.",
+      "is_auto_fixable": true,
+      "auto_fix_note": "工具的一键修复已实现：自动备份注册表值 → 清空该值 → 提示用户重启。重启后工具自动检测是否已清除。",
+      "fix_type": "auto",
+      "fix_summary_cn": "备份并清理 PendingFileRenameOperations 注册表值，然后重启",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "备份注册表",
+          "detail": "打开注册表编辑器，导航至 HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Session Manager\\\\PendingFileRenameOperations，右键导出备份到桌面"
+        },
+        {
+          "step": 2,
+          "action": "清空注册表值",
+          "detail": "删除 PendingFileRenameOperations 的所有数据（保留键名），使值为空"
+        },
+        {
+          "step": 3,
+          "action": "重启电脑",
+          "detail": "重启后再次运行博图安装程序，安装应正常继续"
+        },
+        {
+          "step": 4,
+          "action": "验证",
+          "detail": "打开博图安装助手 → 重新运行系统环境诊断，确认 PendingFileRenameOperations 检查项通过（绿色标记）"
+        }
+      ],
+      "fix_steps_en": [
+        {
+          "step": 1,
+          "action": "Backup registry",
+          "detail": "Open regedit, navigate to HKLM\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Session Manager\\\\PendingFileRenameOperations, right-click and export to desktop"
+        },
+        {
+          "step": 2,
+          "action": "Clear registry value",
+          "detail": "Delete all data from PendingFileRenameOperations (keep the key), leaving it empty"
+        },
+        {
+          "step": 3,
+          "action": "Restart",
+          "detail": "After restart, run TIA Portal setup again"
+        },
+        {
+          "step": 4,
+          "action": "Verify",
+          "detail": "Open TIA Installation Helper → re-run system diagnosis, confirm PendingFileRenameOperations check passes (green)"
+        }
+      ],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "medium",
+      "detection_method": "auto",
+      "detection_logic": "check_pending_rename_operations",
+      "references": [],
+      "date_added": "2026-06-15",
+      "date_verified": "2026-06-15",
+      "verified_by": "ice"
+    },
+    {
+      "id": "KB-003",
+      "category": "installation",
+      "title_cn": "Siemens Installer Assistant 缓存损坏",
+      "symptom_cn": "启动 Siemens Installer Assistant 时闪退、无响应，或启动后立即报错退出",
+      "symptom_short": "Installer Assistant 闪退",
+      "symptom_keywords": [
+        "Installer Assistant",
+        "闪退",
+        "无响应",
+        "缓存损坏",
+        "安装助手无法启动",
+        "Start.exe 崩溃"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "alm_versions_affected": [],
+      "root_cause_cn": "Siemens Installer Assistant 在运行过程中会将解压的安装包缓存写入 ProgramData 和 LocalAppData 目录。如果上次使用异常退出（如断电、强制关闭），缓存文件可能损坏。下次启动时 Installer Assistant 读取损坏的缓存，导致初始化失败而闪退。",
+      "root_cause_technical": "Installer Assistant uses a local cache directory for temporary setup payloads. Corrupted cache files cause a read failure during the initialization sequence, resulting in an unhandled exception at startup.",
+      "is_auto_fixable": true,
+      "auto_fix_note": "工具的一键修复已实现：自动删除 ProgramData 和 LocalAppData 下的 Installer Assistant 缓存目录，不要求用户手动寻找路径。",
+      "fix_type": "auto",
+      "fix_summary_cn": "删除 Installer Assistant 的本地缓存文件，重新启动",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "关闭所有西门子软件",
+          "detail": "包括博图、WinCC、StartDrive 等。检查任务管理器确认 Siemens 相关进程已结束。"
+        },
+        {
+          "step": 2,
+          "action": "删除 ProgramData 缓存",
+          "detail": "删除 %ProgramData%\\\\Siemens\\\\Automation\\\\Installer Assistant\\\\ 下的所有文件和子目录"
+        },
+        {
+          "step": 3,
+          "action": "删除 LocalAppData 缓存",
+          "detail": "删除 %LOCALAPPDATA%\\\\Siemens\\\\Automation\\\\Installer Assistant\\\\ 下的所有文件和子目录"
+        },
+        {
+          "step": 4,
+          "action": "重启 Installer Assistant",
+          "detail": "重新运行 Start.exe，Installer Assistant 会自动重建缓存"
+        },
+        {
+          "step": 5,
+          "action": "验证",
+          "detail": "打开博图安装助手 → 重新运行系统环境诊断，确认 Installer Assistant 检查项通过"
+        }
+      ],
+      "fix_steps_en": [
+        {
+          "step": 1,
+          "action": "Close all Siemens software",
+          "detail": "Close TIA Portal, WinCC, StartDrive, etc. Check Task Manager for remaining Siemens processes."
+        },
+        {
+          "step": 2,
+          "action": "Delete ProgramData cache",
+          "detail": "Delete all files under %ProgramData%\\\\Siemens\\\\Automation\\\\Installer Assistant\\"
+        },
+        {
+          "step": 3,
+          "action": "Delete LocalAppData cache",
+          "detail": "Delete all files under %LOCALAPPDATA%\\\\Siemens\\\\Automation\\\\Installer Assistant\\"
+        },
+        {
+          "step": 4,
+          "action": "Restart Installer Assistant",
+          "detail": "Re-run Start.exe, cache will be rebuilt automatically"
+        },
+        {
+          "step": 5,
+          "action": "Verify",
+          "detail": "Open TIA Installation Helper → re-run system diagnosis, confirm Installer Assistant check passes"
+        }
+      ],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "medium",
+      "detection_method": "auto",
+      "detection_logic": "check_installer_assistant_healthy",
+      "references": [],
+      "date_added": "2026-06-15",
+      "date_verified": "2026-06-15",
+      "verified_by": "ice"
+    },
+    {
+      "id": "KB-004",
+      "category": "license",
+      "title_cn": "Windows Defender 误删西门子许可证文件",
+      "symptom_cn": "ALM 启动后立即报错，提示找不到许可证或许可证文件损坏。打开 ALM 界面显示空白或无任何许可证信息",
+      "symptom_short": "Defender 隔离许可证文件",
+      "symptom_keywords": [
+        "Defender",
+        "杀毒",
+        "隔离",
+        "误删",
+        "许可证丢失",
+        "找不到许可证",
+        "ALM 报错",
+        "许可证文件损坏",
+        "排除项"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "alm_versions_affected": [
+        "所有版本"
+      ],
+      "root_cause_cn": "Windows Defender（Microsoft Defender Antivirus）的实时保护功能可能将西门子 ALM 的许可证文件（通常位于 ProgramData 或 Program Files 下）识别为潜在威胁（PUA/PUP）并自动隔离。尤其在安装了第三方激活工具或系统安全策略较严的环境中更为常见。",
+      "root_cause_technical": "Defender heuristic detection flags Siemens license files as potentially unwanted applications (PUA) based on file behavior patterns. Once isolated, the license file is moved to Defender's quarantine folder, leaving ALM with an empty or missing license store.",
+      "is_auto_fixable": true,
+      "auto_fix_note": "工具的一键修复已实现：自动将西门子常见安装路径添加到 Defender 排除项（仅操作排除列表，不修改 Defender 其他配置）。",
+      "fix_type": "auto",
+      "fix_summary_cn": "将西门子安装目录添加到 Windows Defender 排除项，然后从隔离区恢复许可证文件",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "打开 Windows 安全中心",
+          "detail": "设置 → 隐私和安全性 → Windows 安全中心 → 病毒和威胁防护"
+        },
+        {
+          "step": 2,
+          "action": "管理排除项",
+          "detail": "在「病毒和威胁防护设置」下点击「管理设置」，滚动到「排除项」"
+        },
+        {
+          "step": 3,
+          "action": "添加 Siemens 排除路径",
+          "detail": "添加以下目录到排除项：C:\\\\Program Files\\\\Siemens、C:\\\\Program Files (x86)\\\\Siemens、%ProgramData%\\\\Siemens"
+        },
+        {
+          "step": 4,
+          "action": "检查隔离区",
+          "detail": "回到 Windows 安全中心 → 病毒和威胁防护 → 保护历史记录，查找被隔离的西门子相关文件，点击「还原」"
+        },
+        {
+          "step": 5,
+          "action": "重启 ALM 服务",
+          "detail": "以管理员身份运行 services.msc，找到 Automation License Manager Service，右键重新启动"
+        },
+        {
+          "step": 6,
+          "action": "验证",
+          "detail": "打开博图安装助手 → 重新运行系统环境诊断，确认 ALM 服务状态和许可证检查均通过"
+        }
+      ],
+      "fix_steps_en": [
+        {
+          "step": 1,
+          "action": "Open Windows Security",
+          "detail": "Settings → Privacy & security → Windows Security → Virus & threat protection"
+        },
+        {
+          "step": 2,
+          "action": "Manage exclusions",
+          "detail": "Click 'Manage settings' under Virus & threat protection settings, scroll to 'Exclusions'"
+        },
+        {
+          "step": 3,
+          "action": "Add Siemens exclusion paths",
+          "detail": "Add: C:\\\\Program Files\\\\Siemens, C:\\\\Program Files (x86)\\\\Siemens, %ProgramData%\\\\Siemens"
+        },
+        {
+          "step": 4,
+          "action": "Check quarantine",
+          "detail": "Windows Security → Virus & threat protection → Protection history, find Siemens-related files, click 'Restore'"
+        },
+        {
+          "step": 5,
+          "action": "Restart ALM service",
+          "detail": "Run services.msc as admin, find Automation License Manager Service, right-click Restart"
+        },
+        {
+          "step": 6,
+          "action": "Verify",
+          "detail": "Open TIA Installation Helper → re-run system diagnosis, confirm ALM service and license checks pass"
+        }
+      ],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_defender_quarantine_for_siemens AND check_alm_license_empty",
+      "references": [],
+      "date_added": "2026-06-15",
+      "date_verified": "2026-06-15",
+      "verified_by": "ice"
+    },
+    {
+      "id": "KB-005",
+      "category": "license",
+      "title_cn": "Win11 24H2 + KB5058411 导致 ALM 崩溃",
+      "symptom_cn": "安装 2025 年 5 月 Windows 更新 KB5058411 后，ALM 无法启动，博图打开时提示「Automation License Manager Service has not been started」",
+      "symptom_short": "KB5058411 与 ALM 冲突",
+      "symptom_keywords": [
+        "KB5058411",
+        "Win11 24H2",
+        "ALM 崩溃",
+        "许可证服务",
+        "无法启动",
+        "更新冲突",
+        "Windows 更新"
+      ],
+      "applicable_os": [
+        "Win11 24H2"
+      ],
+      "applicable_tia": [
+        "V16",
+        "V17",
+        "V18",
+        "V19"
+      ],
+      "alm_versions_affected": [
+        "≤ 6.2 SP2"
+      ],
+      "root_cause_cn": "此条与 KB-001 描述相同问题，但归为独立条目以覆盖仅需升级 ALM 的场景。KB5058411 修改了 Windows 证书存储访问方式，ALM 6.2 SP2 及更早版本使用旧的证书接口，启动时因不兼容而崩溃。",
+      "root_cause_technical": "Same root cause as KB-001. Separate entry for scenarios where only ALM upgrade is needed without other system issues.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "需要用户登录 SIOS 下载新版 ALM。工具只能检测版本并给出引导界面，无法自动完成下载安装。",
+      "fix_type": "manual_download",
+      "fix_summary_cn": "下载并安装 Automation License Manager V6.2 SP5",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "打开西门子 SIOS 支持页面",
+          "detail": "访问 https://support.industry.siemens.com/cs/document/109989503"
+        },
+        {
+          "step": 2,
+          "action": "登录西门子账号",
+          "detail": "使用公司邮箱或学校邮箱注册/登录"
+        },
+        {
+          "step": 3,
+          "action": "下载 ALM 6.2 SP5",
+          "detail": "搜索编号 109989503，下载 Automation License Manager V6.2 SP5 安装包（约 200MB）"
+        },
+        {
+          "step": 4,
+          "action": "关闭所有西门子软件",
+          "detail": "关闭博图、WinCC、StartDrive 等，检查任务管理器确认无残留"
+        },
+        {
+          "step": 5,
+          "action": "安装 ALM 升级包",
+          "detail": "双击下载文件按向导安装，过程约 2-3 分钟"
+        },
+        {
+          "step": 6,
+          "action": "重启电脑",
+          "detail": "必须重启，否则 ALM 服务仍用旧版本"
+        },
+        {
+          "step": 7,
+          "action": "验证",
+          "detail": "打开博图安装助手 → 系统环境诊断，确认 ALM 版本为 6.2 SP4 或 SP5"
+        }
+      ],
+      "fix_steps_en": [
+        {
+          "step": 1,
+          "action": "Open SIOS support page",
+          "detail": "Visit https://support.industry.siemens.com/cs/document/109989503"
+        },
+        {
+          "step": 2,
+          "action": "Log in with Siemens account",
+          "detail": "Use a company or school email"
+        },
+        {
+          "step": 3,
+          "action": "Download ALM 6.2 SP5",
+          "detail": "Search for ID 109989503, download Automation License Manager V6.2 SP5 (~200 MB)"
+        },
+        {
+          "step": 4,
+          "action": "Close all Siemens software",
+          "detail": "Close TIA Portal, WinCC, StartDrive. Check Task Manager for remaining processes."
+        },
+        {
+          "step": 5,
+          "action": "Install ALM upgrade",
+          "detail": "Run the downloaded installer and follow the wizard (~2-3 minutes)"
+        },
+        {
+          "step": 6,
+          "action": "Restart computer",
+          "detail": "Restart is required for the new ALM service to take effect"
+        },
+        {
+          "step": 7,
+          "action": "Verify",
+          "detail": "Open TIA Installation Helper → system diagnosis, confirm ALM version is 6.2 SP4 or SP5"
+        }
+      ],
+      "siemens_download_id": "109989503",
+      "siemens_article_url": "https://support.industry.siemens.com/cs/document/109989503",
+      "severity": "critical",
+      "detection_method": "auto",
+      "detection_logic": "check_alm_version AND check_kb5058411_installed AND check_os_version >= Win11_24H2",
+      "references": [],
+      "date_added": "2026-06-15",
+      "date_verified": "2026-06-15",
+      "verified_by": "ice"
+    },
+    {
+      "id": "KB-006",
+      "category": "installation",
+      "title_cn": "博图安装中途断电导致残留",
+      "symptom_cn": "重新安装博图时提示「已检测到上一个安装未完成，请先完成安装或卸载」",
+      "symptom_short": "不完整安装残留",
+      "symptom_keywords": [
+        "安装未完成",
+        "断电残留",
+        "重新安装失败",
+        "检测到上一个安装",
+        "不完整安装",
+        "卸载残留",
+        "安装失败"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "全部版本"
+      ],
+      "alm_versions_affected": [],
+      "root_cause_cn": "安装博图过程中断电或强制关机，导致 MSI 安装状态停留在「已部分安装」。系统注册表中残留了 MSI 安装会话信息（如 LocalPackage、SourceList 等键值），同时 Program Files、ProgramData 目录下存在不完整的安装文件。下次安装时 MSI 引擎检测到残留状态，拒绝继续安装。",
+      "root_cause_technical": "Windows Installer (MSI) records installation state in HKEY_LOCAL_MACHINE\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Installer. An interrupted TIA Portal installation leaves orphaned MSI product codes and component references. Subsequent setup detects these as active installations and aborts.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "需要用户手动使用 Siemens Installer Assistant 进行彻底卸载。工具可引导用户操作但无法自动完成。",
+      "fix_type": "manual",
+      "fix_summary_cn": "用 Siemens Installer Assistant 彻底卸载残留，手动清理注册表，重启",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "打开 Siemens Installer Assistant",
+          "detail": "运行 C:\\\\Program Files (x86)\\\\Common Files\\\\Siemens\\\\Automation\\\\Siemens Installer Assistant\\\\407\\\\Start.exe"
+        },
+        {
+          "step": 2,
+          "action": "卸载残留博图组件",
+          "detail": "在 Installer Assistant 中找到所有已安装的西门子组件，逐一卸载。特别注意 TIAP* 相关条目。"
+        },
+        {
+          "step": 3,
+          "action": "清理注册表",
+          "detail": "以管理员身份打开 regedit，检查并删除 HKLM\\\\SOFTWARE\\\\Siemens\\\\Automation\\\\_INSTALLEDSW\\\\ 下残余的 TIAP 键（仅在上一步无法完全卸载时操作）"
+        },
+        {
+          "step": 4,
+          "action": "清理安装目录",
+          "detail": "检查并删除 C:\\\\Program Files\\\\Siemens 和 C:\\\\Program Files (x86)\\\\Siemens 下的残留文件夹"
+        },
+        {
+          "step": 5,
+          "action": "重启电脑",
+          "detail": "重启以清除 MSI 临时会话状态"
+        },
+        {
+          "step": 6,
+          "action": "验证",
+          "detail": "重启后打开博图安装助手 → 系统环境诊断，确认博图检测项显示「未安装」状态，即可重新安装"
+        }
+      ],
+      "fix_steps_en": [
+        {
+          "step": 1,
+          "action": "Open Siemens Installer Assistant",
+          "detail": "Run C:\\\\Program Files (x86)\\\\Common Files\\\\Siemens\\\\Automation\\\\Siemens Installer Assistant\\\\407\\\\Start.exe"
+        },
+        {
+          "step": 2,
+          "action": "Uninstall residual TIA components",
+          "detail": "In Installer Assistant, find and uninstall all Siemens components, especially TIAP* entries"
+        },
+        {
+          "step": 3,
+          "action": "Clean registry",
+          "detail": "As admin, open regedit, check and remove residual TIAP keys under HKLM\\\\SOFTWARE\\\\Siemens\\\\Automation\\\\_INSTALLEDSW\\\\ (only if step 2 fails to fully remove)"
+        },
+        {
+          "step": 4,
+          "action": "Clean installation directories",
+          "detail": "Check and remove residual folders under C:\\\\Program Files\\\\Siemens and C:\\\\Program Files (x86)\\\\Siemens"
+        },
+        {
+          "step": 5,
+          "action": "Restart",
+          "detail": "Reboot to clear MSI temporary session state"
+        },
+        {
+          "step": 6,
+          "action": "Verify",
+          "detail": "Open TIA Installation Helper → system diagnosis, confirm TIA Portal shows 'Not Installed' status"
+        }
+      ],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_residual_tia_installation",
+      "references": [],
+      "date_added": "2026-06-15",
+      "date_verified": "2026-06-15",
+      "verified_by": "ice"
+    },
+    {
+      "id": "KB-007",
+      "category": "license",
+      "title_cn": "ALM 服务未启动或启动类型异常",
+      "symptom_cn": "打开博图时提示「许可证管理器未运行」或「Automation License Manager Service has not been started」，手动启动后一段时间又自动停止",
+      "symptom_short": "ALM 服务未启动/时常停止",
+      "symptom_keywords": [
+        "ALM 服务",
+        "服务未启动",
+        "启动类型异常",
+        "许可证管理器未运行",
+        "自动停止",
+        "服务崩溃",
+        "服务自动恢复"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "全部版本"
+      ],
+      "alm_versions_affected": [
+        "所有版本"
+      ],
+      "root_cause_cn": "Automation License Manager Service 的启动类型被修改为「手动」或「禁用」，或者服务崩溃后 Windows 服务恢复策略未配置为自动重启。常见原因：用户优化系统服务时误禁用、第三方清理软件误操作、或 ALM 自身异常崩溃后服务管理器未配置自动恢复。",
+      "root_cause_technical": "ALM service StartType changed from Automatic to Manual/Disabled. Or the service recovery action after first failure is not set to 'Restart the Service', causing the service to stay stopped after a crash instead of being automatically restarted.",
+      "is_auto_fixable": true,
+      "auto_fix_note": "工具的一键修复已实现：自动设置 ALM 服务启动类型为自动，并配置恢复策略（首次失败/第二次失败/后续失败均设为重新启动服务，重置失败计数天数为 1）。",
+      "fix_type": "auto",
+      "fix_summary_cn": "将 ALM 服务启动类型设为自动，并配置服务崩溃后自动重启",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "打开服务管理器",
+          "detail": "以管理员身份运行 services.msc"
+        },
+        {
+          "step": 2,
+          "action": "找到 ALM 服务",
+          "detail": "在服务列表中找到 Automation License Manager Service"
+        },
+        {
+          "step": 3,
+          "action": "设置启动类型",
+          "detail": "双击服务 → 启动类型 → 选择「自动」→ 应用"
+        },
+        {
+          "step": 4,
+          "action": "配置恢复策略",
+          "detail": "切换到「恢复」选项卡 → 第一次失败/第二次失败/后续失败均设置为「重新启动服务」→ 重置失败计数天数设为 1 → 确定"
+        },
+        {
+          "step": 5,
+          "action": "启动服务",
+          "detail": "在服务管理器中右键 Automation License Manager Service → 启动"
+        },
+        {
+          "step": 6,
+          "action": "验证",
+          "detail": "打开博图安装助手 → 重新运行系统环境诊断，确认 ALM 服务状态显示为「运行中」，启动类型为「自动」"
+        }
+      ],
+      "fix_steps_en": [
+        {
+          "step": 1,
+          "action": "Open Services",
+          "detail": "Run services.msc as administrator"
+        },
+        {
+          "step": 2,
+          "action": "Find ALM service",
+          "detail": "Locate 'Automation License Manager Service' in the list"
+        },
+        {
+          "step": 3,
+          "action": "Set startup type",
+          "detail": "Double-click → Startup type → select 'Automatic' → Apply"
+        },
+        {
+          "step": 4,
+          "action": "Configure recovery",
+          "detail": "Switch to 'Recovery' tab → First failure/Second failure/Subsequent failures → 'Restart the Service' → Reset fail count after: 1 day → OK"
+        },
+        {
+          "step": 5,
+          "action": "Start the service",
+          "detail": "Right-click Automation License Manager Service → Start"
+        },
+        {
+          "step": 6,
+          "action": "Verify",
+          "detail": "Open TIA Installation Helper → re-run system diagnosis, confirm ALM service status = 'Running', startup type = 'Automatic'"
+        }
+      ],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_alm_service_startup_type AND check_alm_service_status",
+      "references": [],
+      "date_added": "2026-06-15",
+      "date_verified": "2026-06-15",
+      "verified_by": "ice"
+    },
+    {
+      "id": "KB-008",
+      "category": "prerequisite",
+      "title_cn": "VC++ 运行库 / .NET Framework 版本不满足",
+      "symptom_cn": "安装博图时报错Error 1392，日志显示VC_2022_REDIST_X86 Failed。或安装开始前提示\"缺少.NET Framework 4.8\"或\"需要.NET 3.5 SP1\"。",
+      "symptom_short": "缺少运行库/框架",
+      "symptom_keywords": [
+        "1392",
+        "VC_REDIST",
+        "VC++",
+        "Visual C++",
+        ".NET Framework",
+        "4.8",
+        "3.5",
+        "前置条件",
+        "先决条件",
+        "缺少运行库",
+        "安装失败",
+        "编译错误"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "alm_versions_affected": "",
+      "root_cause_cn": "博图依赖多个VC++运行库和.NET Framework版本。TIA V20要求.NET 4.8或以上，V16-V19要求.NET 3.5 SP1。系统可能因Windows更新不到位、或优化软件禁用了这些组件，导致前置条件检查不通过。Error 1392特指VC++运行库安装失败——通常是由于安装包损坏或系统已存在冲突版本。",
+      "root_cause_technical": "TIA Portal setup performs prerequisite checks during installation. If the required VC++ redistributable (2013/2015/2022) fails to install (exit code 1392), or the required .NET version is not present, the installation aborts. Error 1392 indicates a cabinet (.cab) file is corrupted or the Windows Installer service cannot process the MSI package.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可检测.NET版本和VC++运行库状态，但运行库安装包需要Windows Update或手动下载，无法自动修复。",
+      "fix_type": "manual",
+      "fix_summary_cn": "启用.NET Framework 3.5 + 安装.NET 4.8 + 修复VC++运行库",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "启用.NET 3.5",
+          "detail": "控制面板 → 程序和功能 → 启用或关闭Windows功能 → 勾选 .NET Framework 3.5（包括2.0和3.0）"
+        },
+        {
+          "step": 2,
+          "action": "安装.NET 4.8",
+          "detail": "如果系统没有.NET 4.8，运行Windows Update更新到最新版本，或者从微软官网下载.NET 4.8离线安装包"
+        },
+        {
+          "step": 3,
+          "action": "修复VC++运行库",
+          "detail": "从微软官网下载Visual C++ Redistributable All-in-One安装包，或使用Dism /Online /Cleanup-Image /RestoreHealth修复系统文件"
+        },
+        {
+          "step": 4,
+          "action": "重新安装",
+          "detail": "重启电脑后，以管理员身份重新运行博图安装程序"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "https://support.industry.siemens.com/cs/document/109770654",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_dotnet_version AND check_vc_redist_installed",
+      "references": [
+        "https://www.xu5.cc/faq/2384.html"
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-009",
+      "category": "installation",
+      "title_cn": "第三方杀毒软件拦截博图安装",
+      "symptom_cn": "安装博图时中途停止，没有明确错误码。或者安装完成后某组件不可用。关闭杀毒软件后安装正常。",
+      "symptom_short": "杀毒软件拦截安装",
+      "symptom_keywords": [
+        "杀毒",
+        "360",
+        "火绒",
+        "Comodo",
+        "Avast",
+        "卡巴斯基",
+        "诺顿",
+        "拦截",
+        "阻止",
+        "安装失败",
+        "中途停止",
+        "假死",
+        "没有响应"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "全版本"
+      ],
+      "alm_versions_affected": "",
+      "root_cause_cn": "第三方杀毒软件的实时防护（实时文件扫描、行为监控、注册表保护）会将博图的安装程序识别为可疑行为——大规模写入系统目录、创建服务、修改注册表——从而拦截或隔离安装文件。具体表现因杀毒软件而异：360可能弹窗询问，火绒可能静默拦截，Comodo的行为分析可能直接终止安装进程。",
+      "root_cause_technical": "Antivirus real-time protection hooks into Windows API calls for file creation, registry modification, and service installation. TIA Portal's installer performs thousands of these operations in sequence. Antivirus heuristics flag the installer's batch operations as suspicious (similar to malware installation patterns), causing intermittent failures.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可以检测正在运行的杀毒软件，但无法自动禁用。需要用户手动退出或添加排除规则。",
+      "fix_type": "manual",
+      "fix_summary_cn": "临时退出杀毒软件，或添加博图安装目录到白名单",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "退出杀毒软件",
+          "detail": "在系统托盘找到杀毒软件图标，右键退出（临时禁用实时防护）"
+        },
+        {
+          "step": 2,
+          "action": "添加排除规则",
+          "detail": "在杀毒软件的设置中添加以下目录到排除/白名单：C:\\Program Files\\Siemens\\, C:\\Program Files (x86)\\Siemens\\, C:\\ProgramData\\Siemens\\"
+        },
+        {
+          "step": 3,
+          "action": "安装完成后恢复",
+          "detail": "博图安装完成后重新启用杀毒软件，排除规则会持续生效不影响后续使用"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "medium",
+      "detection_method": "auto",
+      "detection_logic": "check_third_party_antivirus",
+      "references": [
+        ""
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-010",
+      "category": "installation",
+      "title_cn": "Windows Installer 服务异常导致MSI安装失败（Error 1603）",
+      "symptom_cn": "安装博图时出现Error 1603，具体表现为：某个MSI组件安装失败。日志中显示Windows Installer错误1603，但重启多次仍然同样错误。有时伴随Error 1335（cabinet文件损坏）。",
+      "symptom_short": "MSI Error 1603 安装失败",
+      "symptom_keywords": [
+        "1603",
+        "1335",
+        "MSI",
+        "Windows Installer",
+        "安装失败",
+        "配置失败",
+        "MSI安装错误",
+        "cabinet损坏",
+        "组件安装失败"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "alm_versions_affected": "",
+      "root_cause_cn": "Error 1603是Windows Installer的通用错误，表示MSI安装过程中发生了致命错误。博图场景下常见原因：1) Windows Installer服务本身损坏或未启用 2) 上次安装的MSI会话残留未清理 3) 系统临时目录权限异常 4) 安装包中的cabinet文件损坏（对应Error 1335）。Error 1335通常意味着下载的安装包不完整或解压过程中文件损坏。",
+      "root_cause_technical": "MSI Error 1603 is a generic Windows Installer failure. The specific cause in TIA Portal context is often one of: corrupted Windows Installer service, orphaned MSI installation session from a previous interrupted setup, insufficient permissions on %TEMP% directory, or damaged cabinet (.cab) files within the installation package.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可以检测Windows Installer服务状态，但无法处理所有1603的变体原因。",
+      "fix_type": "manual",
+      "fix_summary_cn": "重启Windows Installer服务 + 清理临时文件 + 验证安装包完整性",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "重启Windows Installer服务",
+          "detail": "以管理员身份运行services.msc，找到Windows Installer服务，右键重启。如果服务未运行，将启动类型设为'自动'，然后启动。"
+        },
+        {
+          "step": 2,
+          "action": "清理临时文件",
+          "detail": "运行%TEMP%，删除所有文件（可跳过正在使用的）。运行磁盘清理（cleanmgr），选择清理临时文件。"
+        },
+        {
+          "step": 3,
+          "action": "验证安装包",
+          "detail": "重新下载安装包ISO文件，解压到非中文路径（如D:\\TIA_V20\\），确保解压完成后才运行安装程序"
+        },
+        {
+          "step": 4,
+          "action": "以管理员身份安装",
+          "detail": "找到解压目录下的Start.exe或Setup.exe，右键→以管理员身份运行"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "https://support.industry.siemens.com/forum/WW/en/posts/tia-portal-19-update-3-fail-to-install/322855",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_windows_installer_service",
+      "references": [
+        "https://www.xu5.cc/faq/2384.html"
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-011",
+      "category": "installation",
+      "title_cn": "Windows 更新与博图兼容性冲突（KB5037587等）",
+      "symptom_cn": "之前博图可以正常使用，安装特定Windows更新后打不开。卸载更新后又恢复。受影响的更新包括但不限于KB5037587、KB5037591、KB5037768等。",
+      "symptom_short": "Windows更新导致博图异常",
+      "symptom_keywords": [
+        "KB5037587",
+        "KB5037591",
+        "KB5037768",
+        "KB5037592",
+        "Windows更新",
+        "兼容性",
+        "冲突",
+        "打不开",
+        "崩溃",
+        "卸载更新",
+        ".NET更新"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V16",
+        "V17",
+        "V18",
+        "V19"
+      ],
+      "alm_versions_affected": "全版本",
+      "root_cause_cn": "微软的某些Windows更新（特别是.NET Framework相关的更新）改变了系统底层的API行为，与博图的运行依赖产生冲突。KB5037587是.NET Framework 3.5和4.8.1的更新，会修改.NET运行时行为，导致博图在加载特定组件时崩溃。这类问题有明确的规律：更新前正常→更新后异常→卸载更新后恢复。",
+      "root_cause_technical": "Certain Windows cumulative updates (especially .NET Framework updates like KB5037587) modify the behavior of .NET runtime APIs that TIA Portal depends on. The version-specific API surface changes cause TIA Portal's WinForms/WPF components to fail during initialization.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可以检测最近的Windows更新安装记录，但无法判断哪一个更新与博图冲突。需要用户根据时间点判断。",
+      "fix_type": "manual",
+      "fix_summary_cn": "卸载最近的Windows更新，或暂停Windows更新",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "打开更新历史记录",
+          "detail": "设置 → Windows更新 → 更新历史记录 → 卸载更新"
+        },
+        {
+          "step": 2,
+          "action": "定位冲突更新",
+          "detail": "查看最近安装的更新列表。如果博图是在某次更新后出问题的，卸载该更新。常见的冲突更新：KB5037587、KB5037591、KB5037768、KB5037592"
+        },
+        {
+          "step": 3,
+          "action": "卸载更新并重启",
+          "detail": "选中目标更新，点击卸载。重启电脑。"
+        },
+        {
+          "step": 4,
+          "action": "暂停更新（可选）",
+          "detail": "重启后，在Windows更新设置中，选择'暂停更新7天'，等西门子发布兼容性补丁后再恢复更新"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "https://blog.csdn.net/viixin/article/details/134419575",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_recent_windows_updates",
+      "references": [
+        "https://blog.csdn.net/viixin/article/details/134419575"
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-012",
+      "category": "network",
+      "title_cn": "企业代理/防火墙阻塞SIOS下载",
+      "symptom_cn": "博图安装助手引导用户去SIOS下载ALM更新包时，浏览器无法打开西门子support页面。或者打开后下载速度极慢、下载中断。其他网站访问正常。",
+      "symptom_short": "代理阻止SIOS下载",
+      "symptom_keywords": [
+        "代理",
+        "proxy",
+        "防火墙",
+        "SIOS",
+        "下载失败",
+        "support.industry.siemens.com",
+        "企业网络",
+        "无法访问",
+        "下载超时"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "全版本"
+      ],
+      "alm_versions_affected": "全版本",
+      "root_cause_cn": "企业网络通过代理服务器访问互联网，西门子support.industry.siemens.com被限制或未加入代理白名单。常见原因：1) 公司防火墙策略只允许特定域名 2) 代理认证导致下载工具无法直连 3) 下载文件过大（200MB+）被代理超时中断 4) IT部门屏蔽了外部软件下载站点。",
+      "root_cause_technical": "Corporate proxy/firewall blocks the Siemens Industry Online Support domain (support.industry.siemens.com) or limits file downloads over a certain size. If the user's browser is configured with a PAC file or automatic proxy detection, the download link from the tool's browser launch may bypass the proxy configuration.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可以检测当前系统的代理设置，但无法修改企业防火墙策略。检测到代理后引导用户联系IT添加白名单。",
+      "fix_type": "manual",
+      "fix_summary_cn": "联系IT部门将西门子support域名加入代理白名单，或使用手机热点下载",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "确认代理配置",
+          "detail": "设置 → 网络和互联网 → 代理 → 查看当前代理服务器地址和端口"
+        },
+        {
+          "step": 2,
+          "action": "联系IT",
+          "detail": "将代理信息和需要放行的域名(support.industry.siemens.com)提交给IT部门申请白名单"
+        },
+        {
+          "step": 3,
+          "action": "临时替代方案",
+          "detail": "如果急用，用手机热点连接互联网后下载ALM更新包（200MB左右），下载完成后再切回公司网络安装"
+        },
+        {
+          "step": 4,
+          "action": "离线部署",
+          "detail": "如果公司网络严格限制，让已经下载好的同事通过U盘传递ALM安装包"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "109989503",
+      "siemens_article_url": "",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_internet_proxy AND check_siemens_site_reachable",
+      "references": [
+        ""
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-013",
+      "category": "permission",
+      "title_cn": "域环境非管理员账户安装限制",
+      "symptom_cn": "公司域账号登录的电脑，安装博图时提示'权限不足'、'需要管理员权限'，或者安装过程中途失败写入系统目录时报错。右键以管理员身份运行提示'需要输入管理员凭据'但不知道账号密码。",
+      "symptom_short": "非管理员权限",
+      "symptom_keywords": [
+        "域",
+        "domain",
+        "管理员权限",
+        "权限不足",
+        "非管理员",
+        "标准用户",
+        "UAC",
+        "组策略",
+        "安装失败",
+        "写入拒绝",
+        "凭据"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "全版本"
+      ],
+      "alm_versions_affected": "",
+      "root_cause_cn": "企业域环境中IT部门通常给员工分配标准用户权限。博图安装需要向Program Files、ProgramData、注册表HKLM等系统保护区域写入文件和注册表项，标准用户无权限执行这些操作。即使右键'以管理员身份运行'，也需要输入IT管理员账号密码。部分企业还通过组策略禁用了非管理员安装软件的能力。",
+      "root_cause_technical": "TIA Portal installation requires: write access to %ProgramFiles%, %ProgramData%, HKLM registry hive, Windows Installer service access, service creation rights, and Windows feature modification rights. Standard domain users lack these privileges. Group Policy may additionally enforce Software Restriction Policies or AppLocker that block unsigned executables.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可以检测当前用户是否为管理员。检测到非管理员后提示用户联系IT获取权限或用IT管理员账号安装。",
+      "fix_type": "manual",
+      "fix_summary_cn": "联系IT部门申请管理员权限，或让IT远程协助安装",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "确认当前权限",
+          "detail": "右键博图安装程序 → 以管理员身份运行 → 如果提示需要输入管理员账号密码，说明当前是标准用户"
+        },
+        {
+          "step": 2,
+          "action": "联系IT",
+          "detail": "将博图安装需求告知IT部门，申请临时管理员权限或让IT远程协助安装"
+        },
+        {
+          "step": 3,
+          "action": "IT批量部署方案",
+          "detail": "如果公司多台电脑需要安装，IT可以使用SCCM/Intune进行批量静默部署（参考KB-016）。TIA Portal支持Start.exe /record录制安装操作，然后通过/play批量回放"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_is_administrator",
+      "references": [
+        ""
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-014",
+      "category": "security",
+      "title_cn": "企业AppLocker/软件限制策略拦截博图安装程序",
+      "symptom_cn": "双击博图Installer Assistant（Start.exe）无反应、一闪而过，或被Windows阻止运行。安全中心提示'此程序已被组策略阻止'。其他非西门子软件安装正常。",
+      "symptom_short": "安全策略拦截安装程序",
+      "symptom_keywords": [
+        "AppLocker",
+        "组策略",
+        "软件限制策略",
+        "被阻止",
+        "管理员已阻止",
+        "策略禁止",
+        "Start.exe",
+        "安全策略",
+        "企业安全",
+        "不允许运行"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "全版本"
+      ],
+      "alm_versions_affected": "",
+      "root_cause_cn": "企业IT通过AppLocker或软件限制策略（Software Restriction Policies）配置了应用程序执行白名单，只允许经过数字签名或特定路径的程序运行。博图Installer Assistant（Start.exe）虽然经过西门子数字签名，但可能不在企业设置的允许执行列表中，或在解压到临时目录后签名校验路径发生变化。",
+      "root_cause_technical": "AppLocker configured in 'Allow mode' blocks all executables not explicitly whitelisted. Start.exe and its child processes (SIA2.exe, MSI executors) may fail AppLocker's path or publisher rule conditions. Even with valid Siemens digital signatures, the installer's nested process tree generates child processes in %TEMP% that are not in the whitelisted paths.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可以检测是否被AppLocker拦截，但无法绕过企业安全策略。需要联系IT部门添加白名单。",
+      "fix_type": "manual",
+      "fix_summary_cn": "联系IT部门将博图安装程序添加到AppLocker白名单，或IT直接部署",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "查看拦截记录",
+          "detail": "打开事件查看器 → Windows日志 → Applications and Services Logs → Microsoft → Windows → AppLocker → EXE and DLL，查看被阻止的程序"
+        },
+        {
+          "step": 2,
+          "action": "联系IT",
+          "detail": "将事件查看器中的拦截记录截图发给IT部门，申请将西门子数字签名添加到AppLocker发布者规则白名单中"
+        },
+        {
+          "step": 3,
+          "action": "IT替代方案",
+          "detail": "让IT部门使用Start.exe /record + /play静默部署模式进行批量安装，或者使用SCCM系统上下文运行（绕开AppLocker用户策略）"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_applocker_blocked",
+      "references": [
+        ""
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-015",
+      "category": "installation",
+      "title_cn": "虚拟环境/快照回滚导致注册表不一致",
+      "symptom_cn": "在VMware/Hyper-V虚拟机中安装博图到一半，回滚了快照。之后重新安装时提示'检测到上一个安装未完成'或'实例已存在'。手动卸载找不到对应条目。",
+      "symptom_short": "虚拟机快照回滚残留",
+      "symptom_keywords": [
+        "虚拟机",
+        "VMware",
+        "Hyper-V",
+        "快照",
+        "snapshot",
+        "回滚",
+        "安装残留",
+        "安装状态不一致",
+        "虚拟环境",
+        "检测到上一个安装",
+        "无法卸载"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "全版本"
+      ],
+      "alm_versions_affected": "",
+      "root_cause_cn": "虚拟机快照回滚时，注册表状态回退到快照创建时的状态，但磁盘上的文件可能没有完全回滚，或者回滚后文件处于不一致状态。导致：1) 注册表中不存在之前安装的记录，但文件系统中存在部分安装文件 2) 或者注册表中存在已回滚的安装记录但对应的文件和目录状态不匹配。博图的Installer Assistant在面对这种不一致状态时会拒绝继续安装。",
+      "root_cause_technical": "VM snapshot rollback reverts the virtual disk to a previous state, but the file system and registry may not be perfectly atomic. TIA Portal's Installer Assistant performs consistency checks between registry keys (_INSTALLEDSW entries) and physical file presence. A snapshot rollback during installation leaves orphaned registry entries, installed but registered files, or corrupt cabinet caches in ProgramData.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具可以检测注册表与文件系统的不一致状态，但完整的清理需要结合Installer Assistant和手动操作。",
+      "fix_type": "manual",
+      "fix_summary_cn": "清理虚拟机残留 + 注册表修复 + 重新安装",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "运行Installer Assistant清理",
+          "detail": "打开Siemens Installer Assistant，检查是否还有残留的TIAP条目。如果有，逐一卸载"
+        },
+        {
+          "step": 2,
+          "action": "手动清理残留",
+          "detail": "删除以下目录中的西门子残留文件夹（如果存在）：C:\\Program Files\\Siemens\\Automation\\, C:\\ProgramData\\Siemens\\, C:\\Users\\用户名\\AppData\\Local\\Siemens\\"
+        },
+        {
+          "step": 3,
+          "action": "注册表检查",
+          "detail": "打开regedit，导航到HKLM\\SOFTWARE\\Siemens\\Automation\\_INSTALLEDSW，如果存在快照前版本的TIAP键值但实际已卸载，手动删除（导出的备份）"
+        },
+        {
+          "step": 4,
+          "action": "重启并重新安装",
+          "detail": "重启虚拟机，以管理员身份重新运行博图安装程序。如果再次遇到问题，创建一个新的快照后再安装"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "https://cache.industry.siemens.com/dl/files/850/109963850/att_1304955/v1/Install_STEP7_WinCC_V20_enUS.pdf",
+      "severity": "high",
+      "detection_method": "auto",
+      "detection_logic": "check_tia_registry_vs_filesystem",
+      "references": [
+        ""
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-016",
+      "category": "deployment",
+      "title_cn": "企业SCCM/Intune批量静默部署博图",
+      "symptom_cn": "IT部门需要通过SCCM或Intune向多台电脑批量安装博图。直接运行Start.exe会弹出安装向导，无法在后台静默安装。标准MSI静默参数(/quiet /qn)不起作用。",
+      "symptom_short": "批量静默部署",
+      "symptom_keywords": [
+        "SCCM",
+        "Intune",
+        "静默安装",
+        "批量部署",
+        "Start.exe",
+        "/record",
+        "/play",
+        "自动安装",
+        "企业部署",
+        "MECM",
+        "无人值守",
+        "silent",
+        "unattended"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "alm_versions_affected": "",
+      "root_cause_cn": "TIA Portal使用自定义安装框架而非标准MSI，因此不支持传统的/quiet或/qn参数。博图提供两种静默部署方式：1) 录制/回放模式：Start.exe /record录制一次手动安装过程，生成autoinstall.rec文件，之后使用Start.exe /play autoinstall.rec批量回放 2) 命令行参数模式：/qb(显示进度但无需交互) /norestart(不重启) INSTALLDIR指定安装路径。V17及以上版本部署流程有所改进。",
+      "root_cause_technical": "TIA Portal uses a nested installation architecture where Start.exe (Siemens Installer Assistant) orchestrates multiple sub-installers. Standard MSI switches do not work. Two supported methods: 1) Record/Play: Start.exe /record records user interaction into autoinstall.rec, Start.exe /play autoinstall.rec replays it silently. 2) Command-line: Start.exe /qb REBOOT=Suppress INSTALLLANGUAGE=1033 for basic UI-less install. See PEAutoInstallUS.pdf in the install media's Documents folder.",
+      "is_auto_fixable": false,
+      "auto_fix_note": "工具不涉及企业部署场景，纯参考文档。",
+      "fix_type": "manual",
+      "fix_summary_cn": "使用Start.exe /record录制安装操作，然后用/play批量回放",
+      "fix_steps_cn": [
+        {
+          "step": 1,
+          "action": "准备安装包",
+          "detail": "将博图ISO解压到网络共享目录（如\\\\\\server\\share\\TIA_V20\\），确保目标电脑可以访问该路径"
+        },
+        {
+          "step": 2,
+          "action": "录制备份",
+          "detail": "在一台干净的参考电脑上，以管理员身份运行：Start.exe /record。正常完成一次完整安装。录制完成后在Documents\\Readme\\目录下生成autoinstall.rec文件"
+        },
+        {
+          "step": 3,
+          "action": "分发录制文件",
+          "detail": "将autoinstall.rec文件复制到所有目标电脑上"
+        },
+        {
+          "step": 4,
+          "action": "批量回放",
+          "detail": "在每台目标电脑上运行：Start.exe /play \\路径\\autoinstall.rec。配合SCCM或Intune将此命令推送到多台电脑"
+        },
+        {
+          "step": 5,
+          "action": "SCCM配置参考",
+          "detail": "在SCCM中创建应用程序，安装程序设为Start.exe /play autoinstall.rec，运行模式选'管理员权限'，运行隐藏。预估安装时间45-120分钟，需要15-25GB磁盘空间"
+        },
+        {
+          "step": 6,
+          "action": "批量许可",
+          "detail": "企业环境建议使用Volume License Server或Automation License Manager Server进行集中授权，避免每台电脑单独激活"
+        }
+      ],
+      "fix_steps_en": [],
+      "siemens_download_id": "",
+      "siemens_article_url": "https://industrialmonitordirect.com/blogs/knowledgebase/siemens-tia-portal-silent-installation-via-sccm-guide",
+      "severity": "medium",
+      "detection_method": "manual",
+      "detection_logic": "",
+      "references": [
+        "https://support.industry.siemens.com/forum/WW/en/posts/tia-portal-v17-deployment-using-intune/296574"
+      ],
+      "date_added": "2026-06-12",
+      "date_verified": "2026-06-12",
+      "verified_by": "guanli"
+    },
+    {
+      "id": "KB-017",
+      "category": "compatibility",
+      "title_cn": "博图V13-V20多版本共存冲突",
+      "symptom_cn": "一台电脑上安装了多个版本的博图（如V15+V16、V16+V17等），打开博图时提示Automation License Manager服务异常、ALM版本冲突、组件注册失败，或某个版本的博图无法正常启动。",
+      "symptom_short": "多版本博图ALM冲突无法启动",
+      "symptom_keywords": [
+        "多版本",
+        "共存",
+        "ALM冲突",
+        "Automation License Manager",
+        "版本冲突",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "同时安装",
+        "先装低版本",
+        "先装高版本",
+        "多个版本"
+      ],
+      "applicable_os": [
+        "Win10 22H2",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "severity": "medium",
+      "root_cause": "不同版本的博图依赖不同版本的Automation License Manager（ALM）组件。ALM的后向兼容性有限——高版本ALM可以管理低版本许可证，但反之不一定成立。当先安装了高版本博图（含高版本ALM）后，再安装低版本博图时，低版本的安装程序可能尝试降级ALM组件，导致ALM服务注册表、动态库（.dll）版本冲突，最终出现ALM服务无法启动、许可证识别失败、组件加载崩溃等问题。核心原则：博图必须严格按版本从低到高依次安装。",
+      "fix_steps": [
+        {
+          "step": 1,
+          "text_cn": "检查当前安装的所有博图版本",
+          "type": "check",
+          "detail": "打开控制面板→程序和功能，查看已安装的Siemens软件列表。记录所有TIAP/STEP7/WinCC版本号，确认安装顺序是否正确（是否违反了低→高原则）",
+          "is_reversible": true
+        },
+        {
+          "step": 2,
+          "text_cn": "检查每个版本的ALM组件版本",
+          "type": "check",
+          "detail": "打开Automation License Manager（开始菜单→Siemens Automation→Automation License Manager），点击帮助→关于，查看ALM版本号。各版本推荐ALM：V13需ALM 5.x、V14需ALM 5.2+、V15需ALM 5.3+、V16需ALM 6.0+、V17需ALM 6.2+、V18-V20需ALM 6.2 SP2+",
+          "is_reversible": true
+        },
+        {
+          "step": 3,
+          "text_cn": "卸载高版本博图（如必要）",
+          "type": "action",
+          "detail": "如果安装顺序错误（先装了高版本后装低版本），建议先完全卸载所有博图版本，使用Siemens Installer Assistant的卸载功能逐一清除。卸载后重启电脑",
+          "is_reversible": false
+        },
+        {
+          "step": 4,
+          "text_cn": "按版本从低到高重新安装",
+          "type": "action",
+          "detail": "严格按照博图版本号从低到高的顺序安装：先装V13→V14→V15→V16→V17→V18→V19→V20（仅安装需要的版本）。每个版本安装完成后重启电脑再装下一个。高版本ALM会覆盖低版本ALM，保持一致性",
+          "is_reversible": false
+        },
+        {
+          "step": 5,
+          "text_cn": "验证ALM服务状态",
+          "type": "verify",
+          "detail": "安装完成后，打开services.msc，确认Automation License Manager Service状态为'正在运行'，启动类型为'自动'。打开博图每个版本，确认能正常启动且许可证可识别",
+          "is_reversible": true
+        }
+      ],
+      "pre_check": "确认已安装的所有博图版本清单。确认当前ALM版本号。确认C盘剩余空间大于50GB（多版本安装需要大量磁盘空间）",
+      "post_verify": "每个版本的博图均能正常启动。ALM服务运行正常。许可证管理器可正常识别所有授权。",
+      "references": [
+        {
+          "title": "西门子SIOS FAQ #109482590：多版本共存安装说明",
+          "url": "https://support.industry.siemens.com/cs/document/109482590",
+          "lang": "zh"
+        }
+      ],
+      "tags": [
+        "ALM",
+        "多版本",
+        "共存",
+        "安装顺序",
+        "兼容性"
+      ],
+      "qa_status": "community_validated",
+      "verified_by": "hanako",
+      "verified_date": "2026-06-13"
+    },
+    {
+      "id": "KB-018",
+      "category": "installation",
+      "title_cn": "Win11 24H2 SQL Server Express安装失败",
+      "symptom_cn": "在Win11 24H2系统上安装博图（V15-V18）时，安装过程进行到SQL Server Express组件时报错：'SQL Server Express安装失败'、'数据库服务无法启动'、'SQL Server Setup has failed'。安装日志显示SQL Server配置步骤出错。",
+      "symptom_short": "Win11 24H2上SQL Server装不上",
+      "symptom_keywords": [
+        "SQL Server",
+        "SQL Server Express",
+        "24H2",
+        "数据库安装失败",
+        "数据库服务无法启动",
+        "安装失败",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "Win11",
+        "SQL安装失败",
+        "SQL配置出错"
+      ],
+      "applicable_os": [
+        "Win11 24H2"
+      ],
+      "applicable_tia": [
+        "V15",
+        "V16",
+        "V17",
+        "V18"
+      ],
+      "severity": "high",
+      "root_cause": "Win11 24H2更新了Windows安全策略和Windows Installer行为，与较旧版本的SQL Server Express安装程序产生兼容性问题。博图V15-V18自带的SQL Server Express安装包（通常是SQL 2014/2016/2017 Express版本）在24H2上执行时，命名管道（Named Pipes）协议配置和Windows防火墙规则写入步骤失败，导致SQL Server服务无法启动。24H2上SQL Server 2019 Express是第一个完全兼容的版本。",
+      "fix_steps": [
+        {
+          "step": 1,
+          "text_cn": "手动下载SQL Server 2019 Express",
+          "type": "action",
+          "detail": "访问微软官网下载SQL Server 2019 Express（SQLEXPRADV_x64_CHS.exe或SQLEXPR_x64_ENU.exe）。建议下载包含管理工具的Advanced版本",
+          "is_reversible": true
+        },
+        {
+          "step": 2,
+          "text_cn": "以管理员身份安装SQL Server 2019 Express",
+          "type": "action",
+          "detail": "右键安装文件→以管理员身份运行。安装类型选择'基本'。安装完成后记录实例名称（默认MSSQLSERVER）",
+          "is_reversible": false
+        },
+        {
+          "step": 3,
+          "text_cn": "启用命名管道和TCP/IP协议",
+          "type": "action",
+          "detail": "打开SQL Server Configuration Manager→SQL Server网络配置→MSSQLSERVER的协议→右键Named Pipes→启用。同样操作启用TCP/IP。重启SQL Server服务",
+          "is_reversible": true
+        },
+        {
+          "step": 4,
+          "text_cn": "配置SQL Server服务自动启动",
+          "type": "action",
+          "detail": "打开services.msc→找到SQL Server (MSSQLSERVER) →将启动类型设为'自动'→启动服务。确认服务状态为'正在运行'",
+          "is_reversible": true
+        },
+        {
+          "step": 5,
+          "text_cn": "重新运行博图安装程序",
+          "type": "action",
+          "detail": "现在运行博图安装程序，Installer Assistant检测到SQL Server已安装，会跳过SQL Server组件安装步骤，继续后续安装流程",
+          "is_reversible": false
+        },
+        {
+          "step": 6,
+          "text_cn": "验证博图安装",
+          "type": "verify",
+          "detail": "博图安装完成后打开软件，确认数据库连接正常。检查Windows事件查看器，确认无SQL Server相关错误日志",
+          "is_reversible": true
+        }
+      ],
+      "pre_check": "确认操作系统版本为Win11 24H2。确认系统已安装.NET Framework 3.5和4.8+。检查是否有其他SQL Server实例已存在。",
+      "post_verify": "博图安装完成且能正常启动。SQL Server服务运行正常（services.msc确认）。博图的WinCC项目创建测试通过。",
+      "references": [
+        {
+          "title": "微软SQL Server 2019 Express下载",
+          "url": "https://www.microsoft.com/en-us/sql-server/sql-server-downloads",
+          "lang": "en"
+        },
+        {
+          "title": "西门子SIOS：博图安装系统要求",
+          "url": "https://support.industry.siemens.com/cs/document/109815109",
+          "lang": "zh"
+        }
+      ],
+      "tags": [
+        "SQL Server",
+        "SQL Server Express",
+        "24H2",
+        "Win11",
+        "数据库",
+        "安装失败"
+      ],
+      "qa_status": "community_validated",
+      "verified_by": "hanako",
+      "verified_date": "2026-06-13"
+    },
+    {
+      "id": "KB-019",
+      "category": "installation",
+      "title_cn": "博图安装包提取/解压中断",
+      "symptom_cn": "从ISO镜像或压缩包解压博图安装文件时，解压到中途报错：'文件损坏'、'CRC校验失败'、'数据错误（Data Error）'、'意外结束（Unexpected end of archive）'。安装程序运行时提示某些cabinet文件无法读取。",
+      "symptom_short": "ISO/压缩包解压报CRC错误",
+      "symptom_keywords": [
+        "解压失败",
+        "CRC",
+        "CRC校验失败",
+        "数据错误",
+        "Data Error",
+        "Unexpected end of archive",
+        "ISO损坏",
+        "安装包损坏",
+        "cabinet文件",
+        "7-Zip",
+        "解压中断",
+        "文件损坏",
+        "提取失败"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "severity": "medium",
+      "root_cause": "博图安装包通常以ISO镜像形式分发，文件体积大（单ISO可达5-8GB，全套可达20GB+）。解压中断的常见原因：1) 下载过程中网络不稳定导致ISO文件本身损坏（字节不完整） 2) Windows自带压缩文件夹工具在处理大文件/长路径时存在bug 3) 磁盘空间不足——博图临时解压需要30GB+可用空间 4) 杀毒软件实时扫描拦截cabinet文件写入 5) 内存不足（<8GB）导致解压工具崩溃。",
+      "fix_steps": [
+        {
+          "step": 1,
+          "text_cn": "校验ISO文件哈希值",
+          "type": "check",
+          "detail": "使用certutil命令计算ISO文件的SHA256哈希值：certutil -hashfile <ISO文件路径> SHA256。将输出的哈希值与西门子官方提供的哈希值进行比对（通常随下载链接一起提供）。如果不一致，说明下载的文件已损坏，需要重新下载",
+          "is_reversible": true
+        },
+        {
+          "step": 2,
+          "text_cn": "使用7-Zip替代Windows自带解压",
+          "type": "action",
+          "detail": "下载并安装7-Zip（https://www.7-zip.org/）。右键ISO文件→7-Zip→提取到指定目录。7-Zip在处理大文件、长路径名和部分损坏的压缩包时比Windows资源管理器更稳定",
+          "is_reversible": true
+        },
+        {
+          "step": 3,
+          "text_cn": "检查并释放磁盘空间",
+          "type": "check",
+          "detail": "确认解压目标盘（通常为D盘或C盘）至少有30GB可用空间。使用磁盘清理（cleanmgr）清理临时文件和系统缓存。如果空间不足，将ISO解压到其他盘或外置硬盘",
+          "is_reversible": true
+        },
+        {
+          "step": 4,
+          "text_cn": "临时关闭杀毒软件实时防护",
+          "type": "action",
+          "detail": "临时关闭Windows Defender实时防护（设置→隐私和安全性→Windows安全中心→病毒和威胁防护→管理设置→实时保护→关闭）以及其他第三方杀毒软件。解压完成后可重新开启",
+          "is_reversible": true
+        },
+        {
+          "step": 5,
+          "text_cn": "重新解压并验证",
+          "type": "action",
+          "detail": "在释放足够空间并关闭杀软后，使用7-Zip重新解压ISO文件到非中文路径（如D:\\TIA_V20\\）。解压完成后检查解压目录的文件夹结构是否完整（应包含Start.exe、Documents、Setup等目录）",
+          "is_reversible": false
+        },
+        {
+          "step": 6,
+          "text_cn": "以管理员身份运行安装",
+          "type": "verify",
+          "detail": "进入解压目录，右键Start.exe→以管理员身份运行，确认安装程序能正常启动且无文件缺失报错",
+          "is_reversible": true
+        }
+      ],
+      "pre_check": "确认ISO文件大小是否与官方公布一致。确认下载来源可靠。确认解压目标盘可用空间≥30GB。",
+      "post_verify": "解压目录结构完整（Start.exe存在）。安装程序能正常启动。安装过程中无cabinet文件读取错误。",
+      "references": [
+        {
+          "title": "7-Zip官方下载",
+          "url": "https://www.7-zip.org/",
+          "lang": "en"
+        },
+        {
+          "title": "Microsoft certutil文档",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil",
+          "lang": "en"
+        }
+      ],
+      "tags": [
+        "ISO",
+        "解压",
+        "CRC",
+        "7-Zip",
+        "磁盘空间",
+        "杀毒软件",
+        "SHA256"
+      ],
+      "qa_status": "common_practice",
+      "verified_by": "hanako",
+      "verified_date": "2026-06-13"
+    },
+    {
+      "id": "KB-020",
+      "category": "simulation",
+      "title_cn": "PLCSIM仿真无法启动排查",
+      "symptom_cn": "在博图中点击仿真启动按钮后，PLCSIM闪退、卡死在启动画面、报'Simulation is not possible'、'S7-PLCSIM项目无法启动'（错误码0626:000009）、'未安装兼容的仿真应用程序'，或通信接口灰色不可选。",
+      "symptom_short": "PLCSIM仿真启动失败/闪退",
+      "symptom_keywords": [
+        "PLCSIM",
+        "仿真",
+        "闪退",
+        "卡死",
+        "启动失败",
+        "Simulation is not possible",
+        "0626:000009",
+        "未安装兼容的仿真应用程序",
+        "虚拟网卡",
+        "PLCSIM Virtual Ethernet Adapter",
+        "Npcap",
+        "仿真无法启动",
+        "通信接口灰色"
+      ],
+      "applicable_os": [
+        "Win10",
+        "Win11"
+      ],
+      "applicable_tia": [
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20"
+      ],
+      "severity": "high",
+      "root_cause": "PLCSIM无法启动的根因多样，常见原因包括：1) PLCSIM授权丢失或过期（最常见）2) .NET Framework 3.5未启用（PLCSIM依赖此组件）3) PLCSIM配置缓存损坏，导致启动时初始化失败 4) Siemens PLCSIM Virtual Ethernet Adapter虚拟网卡缺失、被禁用或被VPN/虚拟机虚拟网卡干扰 5) Npcap服务未运行（PLCSIM Advanced需要）6) 安装顺序问题——先安装了PLCSIM后安装博图，导致注册表关联丢失 7) 杀毒软件误拦截PLCSIM进程。",
+      "fix_steps": [
+        {
+          "step": 1,
+          "text_cn": "检查PLCSIM授权状态",
+          "type": "check",
+          "detail": "打开Automation License Manager，确认PLCSIM对应的许可证条目存在且状态为'可用'。如果许可证丢失，使用授权工具重新导入。如果使用试用版，确认试用期未过期",
+          "is_reversible": true
+        },
+        {
+          "step": 2,
+          "text_cn": "启用.NET Framework 3.5",
+          "type": "check",
+          "detail": "打开控制面板→程序和功能→启用或关闭Windows功能→勾选'.NET Framework 3.5（包括.NET 2.0和3.0）'→确定。等待Windows下载并安装完成（可能需要联网）。重启电脑",
+          "is_reversible": true
+        },
+        {
+          "step": 3,
+          "text_cn": "重置PLCSIM配置",
+          "type": "action",
+          "detail": "关闭所有西门子软件。删除PLCSIM配置目录：%LOCALAPPDATA%\\Siemens\\S7-PLCSIM\\下的所有文件。重新启动PLCSIM，配置会自动重建",
+          "is_reversible": true
+        },
+        {
+          "step": 4,
+          "text_cn": "检查PLCSIM虚拟网卡",
+          "type": "check",
+          "detail": "打开控制面板→网络和共享中心→更改适配器设置。查找'Siemens PLCSIM Virtual Ethernet Adapter'或类似名称的虚拟网卡。如果不存在，运行PLCSIM安装程序选择'修复'模式重建网卡。如果存在但禁用，右键启用。如果存在多个虚拟网卡（如VMware、VirtualBox、VPN），暂时禁用非PLCSIM的虚拟网卡",
+          "is_reversible": true
+        },
+        {
+          "step": 5,
+          "text_cn": "检查并启动Npcap服务（PLCSIM Advanced）",
+          "type": "action",
+          "detail": "以管理员身份打开命令提示符，运行：net start npcap。如果提示服务不存在，重新安装PLCSIM Advanced或单独安装Npcap（https://npcap.com/）",
+          "is_reversible": true
+        },
+        {
+          "step": 6,
+          "text_cn": "修复PLCSIM安装",
+          "type": "action",
+          "detail": "如果以上步骤均无效，运行PLCSIM安装程序→选择'修复'模式。修复完成后重启电脑。如果问题依旧，完全卸载PLCSIM后重新安装（卸载后删除%ProgramData%\\Siemens\\和%LOCALAPPDATA%\\Siemens\\下的PLCSIM残留目录）",
+          "is_reversible": false
+        },
+        {
+          "step": 7,
+          "text_cn": "验证仿真功能",
+          "type": "verify",
+          "detail": "在博图中打开一个简单项目（如单个OB1），点击仿真按钮。确认PLCSIM正常启动，PLC状态指示灯变绿。下载程序到仿真PLC，确认在线功能正常",
+          "is_reversible": true
+        }
+      ],
+      "pre_check": "确认PLCSIM版本与博图版本匹配（V15配PLCSIM V15、V16配V16，依此类推）。确认PLCSIM授权文件已导入。确认系统已安装最新Windows更新。",
+      "post_verify": "PLCSIM能正常启动并进入主界面。博图能通过仿真下载程序。在线监控功能正常。",
+      "references": [
+        {
+          "title": "西门子SIOS FAQ #92268546：PLCSIM故障排查",
+          "url": "https://support.industry.siemens.com/cs/document/92268546",
+          "lang": "zh"
+        },
+        {
+          "title": "西门子PLCSIM Advanced消息与解决方案",
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1500_et_200mp_manual_collection_eses_20/comprehensive-information/cpu-function-manuals/s7-plcsim-advanced/restrictions-messages-and-solution/messages-for-communication-via-tcp/ip",
+          "lang": "en"
+        }
+      ],
+      "tags": [
+        "PLCSIM",
+        "仿真",
+        "虚拟网卡",
+        "Npcap",
+        ".NET Framework",
+        "闪退",
+        "授权"
+      ],
+      "qa_status": "community_validated",
+      "verified_by": "hanako",
+      "verified_date": "2026-06-13"
     }
   ]
 }

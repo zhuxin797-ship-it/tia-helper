@@ -1,16 +1,24 @@
-# =============================================================================
+﻿# =============================================================================
 # 博图安装助手 (TIA Installation Helper) v1.0
 # PowerShell WinForms GUI — A类用户零输入设计
 # 编码顺序: A1 → A2 → A3 → B1 → B2 → C2 → D1 → E1
 # =============================================================================
 # 许可证: MIT
 # 作者: ice
+# 修改记录: 2026-06-13 [F1] 生产环境警告 [F2] 执行策略检查 [F3] 报告回滚说明 [O1] 分享引导 [UI] P0/P1专业感优化-字体统一/FlatStyle/Y对齐/状态合并/颜色优化/等宽提示
+#           2026-06-13 [Fix] 版本检测硬编码常量 [Fix] 控制台消除 [Fix] 表单高度增加 480→520
+#           2026-06-13 [Fix] KB查询窗口-Bug1 DisplayMember属性名修正(Title→title_cn) [Fix] KB查询窗口-Bug2 搜索框加入TextChanged实时筛选+Label提示+Y偏移
 # =============================================================================
 
 # =============================================================================
 # [B1] PowerShell 版本锁定 — 强制使用 Windows PowerShell 5.1
 # 放在脚本最顶部，任何其他代码之前
 # =============================================================================
+
+# 硬编码版本号（PS2EXE 打包后 version.txt 不可达，此处为单一真相源）
+# 更新版本时同步修改 assets\version.txt
+$script:AppVersion = "1.0.0"
+
 if ($PSVersionTable.PSVersion.Major -ge 6) {
     # 当前是 PowerShell 7+，重新用 Windows PowerShell 5.1 启动
     $psArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`""
@@ -31,7 +39,8 @@ using System.Threading;
 public class SingleInstance {
     public static Mutex mutex = null;
     public static bool TryAcquire(string name) {
-        mutex = new Mutex(true, name, out bool createdNew);
+        bool createdNew;
+        mutex = new Mutex(true, name, out createdNew);
         return createdNew;
     }
     public static void Release() {
@@ -49,6 +58,14 @@ if (-not [SingleInstance]::TryAcquire($mutexName)) {
         [System.Windows.Forms.MessageBoxIcon]::Information
     )
     exit
+}
+
+# =============================================================================
+# [F2] PowerShell 执行策略检查 — 启动时静默检查
+# =============================================================================
+$execPolicy = Get-ExecutionPolicy -Scope Process
+if ($execPolicy -eq 'Restricted' -or $execPolicy -eq 'AllSigned') {
+    Write-Warning "当前 PowerShell 执行策略为 $execPolicy，部分功能可能受限"
 }
 
 # =============================================================================
@@ -156,6 +173,22 @@ function Get-ALMVersion {
         }
     }
 
+    # 三级回退：从运行中的 ALM 进程获取版本
+    $almProcessNames = @("almsrv64x", "almsrv32x", "ALMPanelPlugin")
+    foreach ($procName in $almProcessNames) {
+        try {
+            $proc = Get-Process -Name $procName -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($proc -and $proc.Path) {
+                $verInfo = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($proc.Path)
+                if ($verInfo.FileVersion) {
+                    return [System.Version]$verInfo.FileVersion
+                }
+            }
+        } catch {
+            Write-Debug "进程版本读取 ALM 失败 ($procName): $_"
+        }
+    }
+
     return $null  # ALM 未安装
 }
 
@@ -195,12 +228,20 @@ function Test-Win1124H2 {
     <#
     .SYNOPSIS
         判断当前系统是否为 Win11 24H2 或更高版本。
-        使用内部版本号 10.0.26100 而非字符串匹配 "24H2"。
+        使用注册表 CurrentBuild（兼容PS2EXE打包环境）。
     #>
-    $osVersion = [Environment]::OSVersion.Version
-    # Win11 24H2 内部版本号: 10.0.26100
-    if ($osVersion.Major -eq 10 -and $osVersion.Build -ge 26100) {
-        return $true
+    try {
+        $osInfo = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" -ErrorAction Stop
+        $currentBuild = [int]$osInfo.CurrentBuild
+        if ($currentBuild -ge 26100) {
+            return $true
+        }
+    } catch {
+        Write-Debug "注册表读取版本失败，回退到 Environment.OSVersion: $_"
+        $osVersion = [Environment]::OSVersion.Version
+        if ($osVersion.Major -eq 10 -and $osVersion.Build -ge 26100) {
+            return $true
+        }
     }
     return $false
 }
@@ -429,22 +470,42 @@ function Invoke-SystemDiagnosis {
 
     # 系统版本
     $osInfo = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion"
-    $result.OSVersion = "$($osInfo.ProductName) $($osInfo.DisplayVersion)"
-    $result.OSBuild   = "$($osInfo.CurrentBuild).$($osInfo.UBR)"
     $result.IsWin1124H2 = Test-Win1124H2
+    $result.OSBuild   = "$($osInfo.CurrentBuild).$($osInfo.UBR)"
+    # 修正：Win11 24H2 注册表中的 ProductName 仍为 "Windows 10 Home China"
+    $productName = $osInfo.ProductName
+    if ($result.IsWin1124H2 -and $productName -match "Windows 10") {
+        $productName = $productName -replace "Windows 10", "Windows 11"
+    }
+    $result.OSVersion = "$productName $($osInfo.DisplayVersion)"
 
-    # 已安装博图版本（注册表）
-    $tiaRegPaths = @(
-        "HKLM:\SOFTWARE\Siemens\Automation\Portal V20",
-        "HKLM:\SOFTWARE\Siemens\Automation\Portal V19",
-        "HKLM:\SOFTWARE\Siemens\Automation\Portal V18",
-        "HKLM:\SOFTWARE\Siemens\Automation\Portal V17",
-        "HKLM:\SOFTWARE\Siemens\Automation\Portal V16"
-    )
-    foreach ($regPath in $tiaRegPaths) {
-        if (Test-Path $regPath) {
-            $versionName = $regPath -replace "HKLM:\\SOFTWARE\\Siemens\\Automation\\", ""
-            $result.TIAVersions += $versionName
+    # 已安装博图版本（注册表：_INSTALLEDSW\TIAP*）
+    $tiaBasePath = "HKLM:\SOFTWARE\Siemens\Automation\_INSTALLEDSW"
+    $tiaNumberMap = @{
+        TIAP12 = "Portal V12"; TIAP13 = "Portal V13"; TIAP14 = "Portal V14"
+        TIAP15 = "Portal V15"; TIAP16 = "Portal V16"; TIAP17 = "Portal V17"
+        TIAP18 = "Portal V18"; TIAP19 = "Portal V19"; TIAP20 = "Portal V20"
+    }
+    if (Test-Path $tiaBasePath) {
+        Get-ChildItem $tiaBasePath -ErrorAction SilentlyContinue | ForEach-Object {
+            $keyName = $_.PSChildName
+            if ($keyName -match '^TIAP(\d+)$') {
+                $versionNum = $Matches[1]
+                $displayName = if ($tiaNumberMap.ContainsKey($keyName)) { $tiaNumberMap[$keyName] } else { "Portal V$versionNum" }
+                # 路径验证：检查 Program Files 下是否存在对应安装目录
+                $anchor = $displayName  # e.g. "Portal V20"
+                $checkPaths = @(
+                    "C:\Program Files\Siemens\Automation\$anchor",
+                    "C:\Program Files (x86)\Siemens\Automation\$anchor"
+                )
+                $installed = $false
+                foreach ($cp in $checkPaths) {
+                    if (Test-Path $cp) { $installed = $true; break }
+                }
+                if ($installed) {
+                    $result.TIAVersions += $displayName
+                }
+            }
         }
     }
 
@@ -563,6 +624,12 @@ function Format-DiagnosisSummary {
         $lines += "✅ 未发现明显问题"
     }
     $lines += "================================"
+    $lines += ""
+    $lines += "手动回滚说明："
+    $lines += "所有修复操作前已自动备份到：文档\博图助手备份\"
+    $lines += "如需手动回滚：打开上述文件夹，双击对应日期的 .reg 文件 → 点是 → 重启"
+    $lines += ""
+    $lines += "💡 提示：上述报告在等宽字体（如 Consolas）下对齐最佳"
 
     return $lines -join "`r`n"
 }
@@ -764,6 +831,11 @@ function Undo-LastRepair {
 # [C2] [E1] 更新检测
 # =============================================================================
 
+function Get-LocalVersion {
+    # 硬编码版本常量，PS2EXE 编译后 version.txt 被隔离在临时目录不可访问
+    return $script:AppVersion
+}
+
 function Test-UpdateAvailable {
     <#
     .SYNOPSIS
@@ -800,7 +872,7 @@ function Test-UpdateAvailable {
 
     # 第1级: GitHub Releases API（3秒超时）
     try {
-        $ghUrl = "https://api.github.com/repos/ice/tia-helper/releases/latest"
+        $ghUrl = "https://api.github.com/repos/zhuxin797-ship-it/tia-helper/releases/latest"
         $ghResult = Invoke-WebRequest -Uri $ghUrl -Method Get -Headers @{
             "Accept" = "application/vnd.github.v3+json"
         } -TimeoutSec 3 -UseBasicParsing -ErrorAction Stop
@@ -830,7 +902,7 @@ function Test-UpdateAvailable {
 
     # 第2级: Gitee API（3秒超时）
     try {
-        $giteeUrl = "https://gitee.com/api/v5/repos/ice/tia-helper/releases/latest"
+        $giteeUrl = "https://gitee.com/api/v5/repos/iceqiny/tia-helper/releases/latest"
         $giteeResult = Invoke-WebRequest -Uri $giteeUrl -Method Get -TimeoutSec 3 -UseBasicParsing -ErrorAction Stop
         $giteeData = $giteeResult.Content | ConvertFrom-Json
         $remoteVersion = $giteeData.tag_name -replace "^v", ""
@@ -954,7 +1026,8 @@ $script:IsAdmin = Test-IsAdministrator
 # ---------- 创建主窗口 ----------
 $form = New-Object System.Windows.Forms.Form
 $form.Text          = "博图安装助手 v1.0"
-$form.Size          = New-Object System.Drawing.Size(420, 480)
+$form.Font          = New-Object System.Drawing.Font("微软雅黑", 9)
+$form.Size          = New-Object System.Drawing.Size(420, 520)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedSingle"
 $form.MaximizeBox   = $false
@@ -976,7 +1049,6 @@ $form.Controls.Add($lblHeader)
 
 $lblVersion = New-Object System.Windows.Forms.Label
 $lblVersion.Text   = "v1.0"
-$lblVersion.Font   = New-Object System.Drawing.Font("微软雅黑", 9)
 $lblVersion.ForeColor = [System.Drawing.Color]::Gray
 $lblVersion.Size   = New-Object System.Drawing.Size(80, 20)
 $lblVersion.Location = New-Object System.Drawing.Point(320, 20)
@@ -996,12 +1068,11 @@ $form.Controls.Add($lblSummary)
 $lblAdminHint = New-Object System.Windows.Forms.Label
 if ($script:IsAdmin) {
     $lblAdminHint.Text   = "🔑 管理员模式"
-    $lblAdminHint.ForeColor = [System.Drawing.Color]::Green
+    $lblAdminHint.ForeColor = [System.Drawing.Color]::ForestGreen
 } else {
     $lblAdminHint.Text   = "⚠️ 诊断可用，修复需要管理员权限"
     $lblAdminHint.ForeColor = [System.Drawing.Color]::DarkOrange
 }
-$lblAdminHint.Font   = New-Object System.Drawing.Font("微软雅黑", 9)
 $lblAdminHint.Size   = New-Object System.Drawing.Size(380, 20)
 $lblAdminHint.Location = New-Object System.Drawing.Point(20, 75)
 $lblAdminHint.TextAlign = "MiddleLeft"
@@ -1020,17 +1091,22 @@ function New-ActionButton {
     $btn.Size   = New-Object System.Drawing.Size(380, 50)
     $btn.Location = New-Object System.Drawing.Point(20, $Y)
     $btn.Font   = New-Object System.Drawing.Font("微软雅黑", 11)
-    $btn.UseVisualStyleBackColor = $true
     $btn.Cursor = [System.Windows.Forms.Cursors]::Hand
+    $btn.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
+    $btn.UseVisualStyleBackColor = $false
+    $btn.BackColor = [System.Drawing.Color]::WhiteSmoke
+    $btn.FlatAppearance.BorderColor = [System.Drawing.Color]::Silver
+    $btn.FlatAppearance.MouseOverBackColor = [System.Drawing.Color]::Gainsboro
+    $btn.Tag = @{ Action = $ClickAction; Text = $Text }
     $btn.Add_Click({
         # [D1] 防连点：按钮点击后禁用，操作完成后恢复
         $this.Enabled = $false
         $this.Text = "执行中..."
         try {
-            & $ClickAction
+            & $this.Tag.Action
         } finally {
             $this.Enabled = $true
-            $this.Text = $Text
+            $this.Text = $this.Tag.Text
         }
     })
     return $btn
@@ -1044,13 +1120,13 @@ $btnDiagnose = New-ActionButton -Text "🔍 系统环境诊断" -Y 110 -ClickAct
     # 更新状态摘要
     if ($result.IssuesCritical -gt 0) {
         $lblSummary.Text = "🔴 发现 $($result.IssuesFound) 个问题（含 $($result.IssuesCritical) 个严重）"
-        $lblSummary.ForeColor = [System.Drawing.Color]::Red
+        $lblSummary.ForeColor = [System.Drawing.Color]::Firebrick
     } elseif ($result.IssuesFound -gt 0) {
         $lblSummary.Text = "🟡 发现 $($result.IssuesFound) 个问题"
         $lblSummary.ForeColor = [System.Drawing.Color]::DarkOrange
     } else {
         $lblSummary.Text = "✅ 未发现明显问题"
-        $lblSummary.ForeColor = [System.Drawing.Color]::Green
+        $lblSummary.ForeColor = [System.Drawing.Color]::ForestGreen
     }
 
     # 如果 ALM 兼容性为 critical，弹出升级引导
@@ -1069,7 +1145,7 @@ $btnDiagnose = New-ActionButton -Text "🔍 系统环境诊断" -Y 110 -ClickAct
 }
 
 # 第2层：一键修复
-$btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 170 -ClickAction {
+$btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 175 -ClickAction {
     # 先检查权限
     if (-not (Test-IsAdministrator)) {
         $result = [System.Windows.Forms.MessageBox]::Show(
@@ -1088,6 +1164,29 @@ $btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 170 -ClickAction {
     if (-not $script:LastDiagnosisResult) {
         $lblSummary.Text = "正在诊断..."
         $script:LastDiagnosisResult = Invoke-SystemDiagnosis
+    }
+
+    # [F1] 生产环境警告 — 检测博图进程
+    $tiaProcesses = @("TiaPortal", "TIA Portal", "AutomationLicenseManager", "Siemens.Automation")
+    $runningTia = @()
+    foreach ($procName in $tiaProcesses) {
+        $proc = Get-Process -Name $procName -ErrorAction SilentlyContinue
+        if ($proc) { $runningTia += $procName }
+    }
+
+    if ($runningTia.Count -gt 0) {
+        $warn = [System.Windows.Forms.MessageBox]::Show(
+            "⚠️ 检测到博图相关程序正在运行：`n`n$($runningTia -join '、')`n`n修复操作可能影响正在运行的项目。`n强烈建议关闭所有博图程序后再修复。`n`n是否仍要执行修复？",
+            "生产环境警告",
+            [System.Windows.Forms.MessageBoxButtons]::YesNo,
+            [System.Windows.Forms.MessageBoxIcon]::Warning
+        )
+        if ($warn -eq [System.Windows.Forms.DialogResult]::No) {
+            $lblSummary.Text = "⚠️ 已取消修复（博图正在运行）"
+            $lblSummary.ForeColor = [System.Drawing.Color]::DarkOrange
+            $form.ControlBox = $true
+            return
+        }
     }
 
     # [D1] 修复中禁用关闭
@@ -1136,7 +1235,7 @@ $btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 170 -ClickAction {
 
                 if ($confirmed) {
                     $lblSummary.Text = "✅ 已清理系统残留记录"
-                    $lblSummary.ForeColor = [System.Drawing.Color]::Green
+                    $lblSummary.ForeColor = [System.Drawing.Color]::ForestGreen
                 }
             } else {
                 [System.Windows.Forms.MessageBox]::Show(
@@ -1170,7 +1269,7 @@ $btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 170 -ClickAction {
             }
         if ($confirmed) {
             $lblSummary.Text = "✅ ALM 服务已配置"
-            $lblSummary.ForeColor = [System.Drawing.Color]::Green
+            $lblSummary.ForeColor = [System.Drawing.Color]::ForestGreen
         }
 
         # --- 修复项 3: Defender 排除项 ---
@@ -1192,7 +1291,7 @@ $btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 170 -ClickAction {
             }
         if ($confirmed) {
             $lblSummary.Text = "✅ Defender 排除项已添加"
-            $lblSummary.ForeColor = [System.Drawing.Color]::Green
+            $lblSummary.ForeColor = [System.Drawing.Color]::ForestGreen
         }
 
         # --- 修复项 4: 清理 Installer Assistant 缓存 ---
@@ -1211,12 +1310,12 @@ $btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 170 -ClickAction {
             }
         if ($confirmed) {
             $lblSummary.Text = "✅ 安装缓存已清理"
-            $lblSummary.ForeColor = [System.Drawing.Color]::Green
+            $lblSummary.ForeColor = [System.Drawing.Color]::ForestGreen
         }
 
         # 修复完成
         [System.Windows.Forms.MessageBox]::Show(
-            "修复操作已全部完成。`n`n建议重启电脑以确保所有更改生效。",
+            "修复操作已全部完成。`n`n建议重启电脑以确保所有更改生效。`n`n在群里看到有人问博图装不上的问题？把这个工具发给ta：`n🔗 https://gitee.com/iceqiny/tia-helper/releases",
             "修复完成",
             [System.Windows.Forms.MessageBoxButtons]::OK,
             [System.Windows.Forms.MessageBoxIcon]::Information
@@ -1230,15 +1329,18 @@ $btnRepair = New-ActionButton -Text "⚡ 一键修复" -Y 170 -ClickAction {
 # 第2层底部：撤销按钮
 $btnUndo = New-Object System.Windows.Forms.Button
 $btnUndo.Text   = "↩ 撤销上次修复"
-$btnUndo.Size   = New-Object System.Drawing.Size(180, 35)
-$btnUndo.Location = New-Object System.Drawing.Point(220, 225)
-$btnUndo.Font   = New-Object System.Drawing.Font("微软雅黑", 9)
-$btnUndo.UseVisualStyleBackColor = $true
+$btnUndo.Size   = New-Object System.Drawing.Size(180, 40)
+$btnUndo.Location = New-Object System.Drawing.Point(20, 235)
+$btnUndo.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
+$btnUndo.UseVisualStyleBackColor = $false
+$btnUndo.BackColor = [System.Drawing.Color]::WhiteSmoke
+$btnUndo.FlatAppearance.BorderColor = [System.Drawing.Color]::Silver
+$btnUndo.FlatAppearance.MouseOverBackColor = [System.Drawing.Color]::Gainsboro
 $btnUndo.Add_Click({ Undo-LastRepair })
 $form.Controls.Add($btnUndo)
 
 # 第3层：疑难杂症查询
-$btnKnowledge = New-ActionButton -Text "📖 疑难杂症查询" -Y 270 -ClickAction {
+$btnKnowledge = New-ActionButton -Text "📖 疑难杂症查询" -Y 295 -ClickAction {
     # 读取内置知识库
     $kbFile = Join-Path $script:ExeDir "kb\knowledge_base.json"
     if (-not (Test-Path $kbFile)) {
@@ -1262,23 +1364,49 @@ $btnKnowledge = New-ActionButton -Text "📖 疑难杂症查询" -Y 270 -ClickAc
         $list.StartPosition = "CenterScreen"
         $list.FormBorderStyle = "FixedDialog"
 
+        # 搜索框提示标签
+        $lblSearch = New-Object System.Windows.Forms.Label
+        $lblSearch.Text = "搜索关键词："
+        $lblSearch.Location = New-Object System.Drawing.Point(15, 15)
+        $lblSearch.Size = New-Object System.Drawing.Size(400, 20)
+        $lblSearch.Font = New-Object System.Drawing.Font("微软雅黑", 9)
+        $list.Controls.Add($lblSearch)
+
         # 搜索框
         $txtSearch = New-Object System.Windows.Forms.TextBox
-        $txtSearch.Location = New-Object System.Drawing.Point(15, 15)
+        $txtSearch.Location = New-Object System.Drawing.Point(15, 35)
         $txtSearch.Size = New-Object System.Drawing.Size(400, 25)
         $txtSearch.Font = New-Object System.Drawing.Font("微软雅黑", 10)
-        $txtSearch.Text = "输入关键词搜索（如：ALM、许可证、Defender...）"
+        $txtSearch.Text = ""
+        $list.Controls.Add($txtSearch)
 
         # 列表
         $listBox = New-Object System.Windows.Forms.ListBox
-        $listBox.Location = New-Object System.Drawing.Point(15, 50)
+        $listBox.Location = New-Object System.Drawing.Point(15, 70)
         $listBox.Size = New-Object System.Drawing.Size(600, 350)
         $listBox.Font = New-Object System.Drawing.Font("微软雅黑", 10)
-        $listBox.DisplayMember = "Title"
+        $listBox.DisplayMember = "title_cn"
 
         foreach ($entry in $entries) {
             $listBox.Items.Add($entry) | Out-Null
         }
+        $list.Controls.Add($listBox)
+
+        # 搜索框实时筛选
+        $txtSearch.Add_TextChanged({
+            $keyword = $txtSearch.Text
+            $listBox.Items.Clear()
+            if ([string]::IsNullOrWhiteSpace($keyword)) {
+                foreach ($entry in $entries) { $listBox.Items.Add($entry) | Out-Null }
+            } else {
+                $filtered = $entries | Where-Object {
+                    $_.title_cn -match $keyword -or
+                    $_.symptom_short -match $keyword -or
+                    ($_.symptom_keywords -join ' ') -match $keyword
+                }
+                foreach ($entry in $filtered) { $listBox.Items.Add($entry) | Out-Null }
+            }
+        })
 
         # 详情按钮
         $btnDetail = New-Object System.Windows.Forms.Button
@@ -1309,7 +1437,32 @@ $(if ($entry.fix_steps_cn) {
     "修复步骤:`n" + ($steps -join "`n")
 })
 "@
-                [System.Windows.Forms.MessageBox]::Show($detail, "详情", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information)
+                # 自定义详情窗口（文字可选中复制）
+                $detailForm = New-Object System.Windows.Forms.Form
+                $detailForm.Text = "详情 — $($entry.title_cn)"
+                $detailForm.Size = New-Object System.Drawing.Size(620, 480)
+                $detailForm.StartPosition = "CenterScreen"
+                $detailForm.FormBorderStyle = "FixedDialog"
+                $detailForm.MaximizeBox = $false
+
+                $txtDetail = New-Object System.Windows.Forms.TextBox
+                $txtDetail.Multiline = $true
+                $txtDetail.ReadOnly = $true
+                $txtDetail.ScrollBars = "Vertical"
+                $txtDetail.Font = New-Object System.Drawing.Font("微软雅黑", 10)
+                $txtDetail.Text = $detail
+                $txtDetail.Location = New-Object System.Drawing.Point(10, 10)
+                $txtDetail.Size = New-Object System.Drawing.Size(585, 380)
+                $detailForm.Controls.Add($txtDetail)
+
+                $btnClose = New-Object System.Windows.Forms.Button
+                $btnClose.Text = "关闭"
+                $btnClose.Size = New-Object System.Drawing.Size(80, 30)
+                $btnClose.Location = New-Object System.Drawing.Point(515, 400)
+                $btnClose.Add_Click({ $detailForm.Close() })
+                $detailForm.Controls.Add($btnClose)
+
+                $detailForm.ShowDialog() | Out-Null
             }
         })
         $list.Controls.Add($btnDetail)
@@ -1326,7 +1479,7 @@ $(if ($entry.fix_steps_cn) {
 }
 
 # 第4层：导出诊断报告
-$btnExport = New-ActionButton -Text "📋 导出诊断报告" -Y 330 -ClickAction {
+$btnExport = New-ActionButton -Text "📋 导出诊断报告" -Y 355 -ClickAction {
     if (-not $script:LastDiagnosisResult) {
         [System.Windows.Forms.MessageBox]::Show(
             "请先运行「系统环境诊断」后再导出报告。",
@@ -1365,15 +1518,26 @@ $form.Controls.Add($btnRepair)
 $form.Controls.Add($btnKnowledge)
 $form.Controls.Add($btnExport)
 
-# 底部状态栏
+# 底部状态栏（含更新提示）
 $lblFooter = New-Object System.Windows.Forms.Label
 $lblFooter.Text   = "就绪"
-$lblFooter.Font   = New-Object System.Drawing.Font("微软雅黑", 9)
 $lblFooter.ForeColor = [System.Drawing.Color]::Gray
 $lblFooter.Size   = New-Object System.Drawing.Size(380, 20)
-$lblFooter.Location = New-Object System.Drawing.Point(20, 420)
+$lblFooter.Location = New-Object System.Drawing.Point(20, 435)
 $lblFooter.TextAlign = "MiddleLeft"
+$lblFooter.Cursor = [System.Windows.Forms.Cursors]::Default
 $form.Controls.Add($lblFooter)
+
+# [E1] 点击更新标签→打开浏览器
+$lblFooter.Add_Click({
+    if ($lblFooter.Tag) {
+        try {
+            [System.Diagnostics.Process]::Start($lblFooter.Tag)
+        } catch {
+            Write-Debug "打开下载页失败: $_"
+        }
+    }
+})
 
 # ---------- 启动后立即执行第1次诊断 ----------
 $form.Add_Shown({
@@ -1386,16 +1550,35 @@ $form.Add_Shown({
 
     if ($result.IssuesCritical -gt 0) {
         $lblSummary.Text = "🔴 发现 $($result.IssuesFound) 个问题（含 $($result.IssuesCritical) 个严重）"
-        $lblSummary.ForeColor = [System.Drawing.Color]::Red
+        $lblSummary.ForeColor = [System.Drawing.Color]::Firebrick
     } elseif ($result.IssuesFound -gt 0) {
         $lblSummary.Text = "🟡 发现 $($result.IssuesFound) 个问题"
         $lblSummary.ForeColor = [System.Drawing.Color]::DarkOrange
     } else {
         $lblSummary.Text = "✅ 未发现明显问题"
-        $lblSummary.ForeColor = [System.Drawing.Color]::Green
+        $lblSummary.ForeColor = [System.Drawing.Color]::ForestGreen
     }
 
     $lblFooter.Text = "就绪"
+
+    # [E1] 静默检测更新（非阻塞，失败不弹窗）
+    $lblFooter.Text = "正在检查更新..."
+    [System.Windows.Forms.Application]::DoEvents()
+
+    $updateResult = Test-UpdateAvailable
+    if ($updateResult.Available) {
+        $lblFooter.Text = "🔄 发现新版本 v$($updateResult.LatestVersion) — 点击下载"
+        $lblFooter.ForeColor = [System.Drawing.Color]::DodgerBlue
+        $lblFooter.Cursor = [System.Windows.Forms.Cursors]::Hand
+        # 保存下载链接到 Tag，点击时打开
+        $downloadUrl = if ($updateResult.DownloadUrl) { $updateResult.DownloadUrl } else { $updateResult.MirrorUrl }
+        if (-not $downloadUrl) {
+            $downloadUrl = "https://github.com/zhuxin797-ship-it/tia-helper/releases/latest"
+        }
+        $lblFooter.Tag = $downloadUrl
+    } else {
+        $lblFooter.Text = "就绪"
+    }
 })
 
 # ---------- 启动 GUI ----------

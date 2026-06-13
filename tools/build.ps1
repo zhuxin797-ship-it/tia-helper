@@ -3,10 +3,15 @@
   博图安装助手 构建脚本
 .DESCRIPTION
   将 src\TIAHelper.ps1 编译为单文件 EXE，生成 SHA256 校验值。
-  使用方法: .\tools\build.ps1
+  使用方法: .\tools\build.ps1               # 发布模式（无 Console）
+             .\tools\build.ps1 -Debug       # 调试模式（有 Console）
 .NOTES
   依赖: PS2EXE (Install-Module -Name ps2exe -Scope CurrentUser)
 #>
+
+param(
+    [switch]$Release
+)
 
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
@@ -64,10 +69,16 @@ if (-not $ps2exeAvailable) {
 # 编译 EXE
 Write-Host "[1/5] 编译 EXE ..." -ForegroundColor Green
 try {
-    ps2exe -inputFile $SrcPath `
-           -outputFile $OutputExe `
-           -requireAdmin `
-           -DPIAware `
+    $ps2exeArgs = @{
+        inputFile    = $SrcPath
+        outputFile   = $OutputExe
+        requireAdmin = $true
+        DPI          = $true
+    }
+    if ($Release) {
+        $ps2exeArgs.noConsole = $true
+    }
+    ps2exe @ps2exeArgs `
            -title "博图安装助手 v$Version" `
            -description "西门子博图安装问题一键诊断修复工具 v$Version" `
            -product "博图安装助手" `
