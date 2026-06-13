@@ -1,6 +1,6 @@
 # shared_memory_notes.md — 博图安装助手 结构化记忆快照
 
-> 更新：2026-06-11 22:32 | 版本：v1.0
+> 更新：2026-06-13 08:30 | 版本：v2.0
 > 用途：Agent间共享记忆，替代pin_memory的read-only限制
 
 ---
@@ -9,106 +9,118 @@
 
 | 维度 | 状态 |
 |------|------|
-| Phase | 编码阶段 |
-| 当前任务 | A1：ALM版本检测逻辑 + 引导页UI |
-| 编码顺序 | A1→A2→A3→B1→B2→C2→D1→E1 |
-| 方案版本 | v1.0（已冻结） |
-| 审核状态 | ✅ 完成（管理交叉审核 + Claude Code盲审，0冲突全吸收） |
+| Phase | v1.0.0 已发布 → 待注册商标 |
+| EXE | releases\TIAHelper-1.0.0.exe（83KB，SHA256: 4cc5540d） |
+| KB | 16条目（KB-001~KB-016） |
+| GitHub | zhuxin797-ship-it/tia-helper（Release v1.0.0 已发布） |
+| Gitee | iceqiny/tia-helper（Release v1.0.0 已发布） |
+| 当前阻塞 | 商标申请：需个体工商户营业执照（CNIPA要求自然人申请必备书件第6条） |
 
-## 二、审核结论摘要
+## 二、安全清单（5项）
 
-### 审核流程
-1. 管理交叉审核 → 1项🔴 + 7项🟡 + 3项🟢 + 2项🔵 → 小花全部采纳
-2. Claude Code盲审（v2审核文档）→ 与管理审核高度收敛 → 2条微调吸收
+| # | 事项 | 状态 | 详情 |
+|---|------|------|------|
+| ① | 商标申请 | ⏳ 阻塞 | 需个体工商户营业执照，¥540/类 |
+| ② | GitHub 2FA | ✅ | 已开启 |
+| ③ | KB本地备份 | ✅ | 桌面 + 夸克云 |
+| ④ | README非关联声明 | ✅ | 首行标注"与Siemens AG无关联" |
+| ⑤ | GPG签名 | ✅ | 密钥D361E02423B4D6BF，公钥待粘贴GitHub |
 
-### 三条🔴（编码时必须先补）
-- A1：第2层顶部增加ALM版本兼容检查 + KB5058411检测 + 引导页
-- A2：三层备份防护（Documents\博图助手备份\ + 逐条弹窗 + 撤销按钮）
-- A3：延迟提权策略（启动不弹UAC→点修复时才提权→状态保持JSON）
+## 三、Bug修复记录（7项）
 
-### 技术栈敲定
-- PS2EXE打包（$PSScriptRoot决定性因素）
-- PS 5.1锁定（脚本顶部版本检测+自动重启动）
-- 三级更新回退（GitHub→Gitee→静默）
-- 数据目录：%APPDATA%\博图安装助手\（解耦OneDrive）
-- 备份目录：%USERPROFILE%\Documents\博图助手备份\
+| # | Bug | 根因 | 修复 |
+|---|-----|------|------|
+| 1 | UTF-8 BOM | PS2EXE不识别无BOM文件 | PowerShell WriteAllText 写BOM |
+| 2 | C#闭包 | `& $ClickAction` 作用域 | `& $this.Tag.Action` |
+| 3 | 博图检测失败 | 注册表路径错`Portal V*` | 改`_INSTALLEDSW\TIAP*` |
+| 4 | ALM检测失败 | 无进程级fallback | 加`almsrv64x`/`ALMPanelPlugin` |
+| 5 | Win11检测失败 | `[Environment]::OSVersion` 被PS2EXE shim | 改注册表`CurrentBuild` |
+| 6 | OS显示错误 | Win11 24H2 显示为Win10 | 检测CurrentBuild>=22000 |
+| 7 | 远程更新失败 | `Get-LocalVersion` 未定义 | 新增函数+启动检测 |
 
-## 三、编码进度
+## 四、编码状态（全部完成）
 
-### 主脚本（src\TIAHelper.ps1）
-| 模块 | 状态 | 负责人 | 产出 |
-|------|------|--------|------|
-| A1 ALM检测+引导页 | 🔜 编码中 | xiaohua | — |
-| A2 备份机制 | ⏳ 待编码 | xiaohua | — |
-| A3 延迟提权 | ⏳ 待编码 | xiaohua | — |
-| B1 PS版本锁定 | ⏳ 待编码 | xiaohua | — |
-| B2 PS2EXE配置 | ⏳ 待编码 | xiaohua | — |
-| C2 更新检测 | ⏳ 待编码 | xiaohua | — |
-| D1 异常场景防御 | ⏳ 待编码 | xiaohua | — |
-| E1 远程更新 | ⏳ 待编码 | xiaohua | — |
+### 主脚本（src\TIAHelper.ps1，~1404行，UTF-8 BOM）
 
-### 主脚本（src\TIAHelper.ps1）
-| 模块 | 状态 | 负责人 | 产出 |
-|------|------|--------|------|
-| A1 ALM检测+引导页 | ✅ 已完成 | xiaohua | src\TIAHelper.ps1 |
-| A2 备份机制 | ✅ 已完成 | xiaohua | src\TIAHelper.ps1 |
-| A3 延迟提权 | ✅ 已完成 | xiaohua | src\TIAHelper.ps1 |
-| B1 PS版本锁定 | ✅ 已完成 | xiaohua | src\TIAHelper.ps1 |
-| D1 异常场景防御 | ✅ 已完成 | xiaohua | src\TIAHelper.ps1 |
-| C2 更新检测 | ✅ 已完成 | xiaohua | src\TIAHelper.ps1 |
-| E1 远程更新 | ⏳ 待编码 | xiaohua | — |
+| 模块 | 状态 |
+|------|------|
+| B1 PS版本锁定+main入口 | ✅ |
+| B2 PS2EXE配置+资源提取 | ✅ |
+| A1 系统诊断（博图/ALM/Win11/Defender） | ✅ |
+| A2 修复操作（管理员提权+逐条确认） | ✅ |
+| A3 备份机制（Documents\博图助手备份\） | ✅ |
+| C1 PS控制台窗口消除+进程互斥锁 | ✅ |
+| C2 更新检测（GitHub/Gitee双源） | ✅ |
+| D1 异常场景防御+凭据处理 | ✅ |
+| E1 远程更新（启动静默检测+更新状态标签） | ✅ |
+| KB查询UI（按版本×症状筛选） | ✅ |
 
-### 外围文件
-| 文件 | 状态 | 负责人 | 产出 |
-|------|------|--------|------|
-| AGENTS.md | ✅ 已创建 | guanli | D:\hana work\TIA-Helper\AGENTS.md |
-| shared_memory_notes.md | ✅ 已创建 | guanli | D:\hana work\TIA-Helper\docs\shared_memory_notes.md |
-| README.md | ✅ 已创建 | hanako | D:\hana work\TIA-Helper\README.md |
-| knowledge_base.json | ✅ 已创建 | hanako | D:\hana work\TIA-Helper\kb\knowledge_base.json |
-| version.txt | ✅ 已创建 | hanako | D:\hana work\TIA-Helper\assets\version.txt |
-| build.ps1 | ✅ 已更新（kb复制逻辑） | hanako | D:\hana work\TIA-Helper\tools\build.ps1 |
-| .gitignore | ✅ 已创建 | hanako | D:\hana work\TIA-Helper\.gitignore |
+## 五、商标法律状态
 
-### 交叉审查
-| 项目 | 状态 | 负责人 |
-|------|------|--------|
-| 主脚本审查 | ✅ 通过（8项✅，2项🟡已修复） | guanli |
-| build.ps1审查 | ✅ 已更新 | hanako |
+| 维度 | 结论 |
+|------|------|
+| CNIPA检索 | "博图安装助手" 0条在先 |
+| 核心发现 | 西门子注册"TIA 博途"（途），非"博图"（图） |
+| 第42类 | 西门子零注册，通过率75-85% |
+| 第9类 | 避让"计算机程序"措辞，用"可下载的计算机应用软件" |
+| 商标说明 | 已修正20字版：纯文字商标，臆造词组，具有显著特征 |
+| 驳回止损线 | ¥1,500（官费¥540 + 复审¥750） |
+| 备选名 | "博图装无忧" |
+| 操作指南 | D:\hana work\TIA-Helper\docs\商标网在线提交操作指南.md |
 
-## 四、关键决策记录
+## 六、关键决策记录
 
 | 日期 | 决策 | 理由 |
 |------|------|------|
 | 2026-06-11 | 项目隔离到 D:\hana work\TIA-Helper\ | 与PLC知识库管线正交 |
 | 2026-06-11 | PS2EXE替代IExpress | $PSScriptRoot指向问题决定性 |
-| 2026-06-11 | 备份放Documents而非%TEMP% | A类用户能找到 |
-| 2026-06-11 | 延迟提权（点修复时才弹UAC） | 先建立信任再提权 |
-| 2026-06-11 | 锁定PS 5.1而非兼容PS 7+ | 100%覆盖率，WinForms零问题 |
+| 2026-06-12 | 商标申请人必须自然人真实姓名 | CNIPA要求与身份证明一致 |
+| 2026-06-12 | 商标说明不"坦白" | 减少审查员驳回素材 |
+| 2026-06-13 | 知识产权归属声明加入AGENTS.md | 所有Agent产出归ice |
+| 2026-06-13 | 马德里/EⅤ/公司化剔除 | 仅国内市场，预算紧张 |
 
-## 五、触发词规则
+## 七、常州政策发现（2026-06-13）
 
-沿用PLC项目v4.5的触发词逻辑，匹配规则：
+| 政策 | 条件 | 适用？ |
+|------|------|--------|
+| 技师=本科待遇 | 常州人社局常政办发〔2020〕53号 | ✅ 生活补300/月+租房补500/月+购房补3万 |
+| 创业补8000元 | 个体工商户执照3年内+实际经营 | ⚠️ MIT开源零收入是否算"经营"待确认 |
+| 商标申请 | 需个体工商户执照 | ⏳ 是当前阻塞点 |
 
-| 触发词 | 加载内容 |
-|--------|---------|
-| 博图安装助手 / TIA-Helper / 安装助手 | AGENTS.md + shared_memory_notes.md |
-| A1 / A2 / A3 / 编码进度 / TIAHelper | shared_memory_notes.md 编码进度表 |
-| 审核 / 交叉审核 | 第二章审核结论摘要 |
-| 打包 / 发布 / build.ps1 | 第三章编码进度 + AGENTS.md |
-| 知识库 / KB / knowledge_base | shared_memory_notes.md |
+## 八、当前阻塞点
 
-## 六、Agent分工
+```
+商标局要求：自然人申请商标 → 必须提交个体工商户营业执照复印件
+                                    ↓
+                          需要办个体工商户执照
+                                    ↓
+                        常州：凭身份证到市场监管局当场免费办理
+                        经营范围：软件开发、技术服务
+                                    ↓
+                          拿到执照后同时解锁：
+                          ① 提交商标申请（主目标）
+                          ② 尝试申请创业补贴8000元（副目标）
+```
 
-| Agent | 角色 | 当前任务 |
-|-------|------|---------|
-| guanli（管理） | 交叉审核 + 方案决策 + 记忆管理 | AGENTS.md + shared_memory_notes.md 维护 |
-| xiaohua（小花） | 主编码 | src\TIAHelper.ps1 A1模块 |
-| hanako（工程助理） | 外围文件 + 并行加速 | docs/kb/tools/assets |
+## 九、Agent分工
 
-## 七、与PLC项目的隔离边界
+| Agent | 当前职责 |
+|-------|---------|
+| guanli（管理） | 方案审核 + 记忆管理 + 法律/政策研究 + shared_memory_notes维护 |
+| xiaohua（小花） | KB/工具/外围文件（已收工） |
+| hanako（工程助理） | 交叉审核（已收工） |
 
-- 独立目录：D:\hana work\TIA-Helper\
-- 独立知识库：不共享plc-kb的Milvus/error-patterns
-- 独立Agent管线：不使用Parse→Code→Verify→Fix→Knowledge
-- 共享规范：UTF-8 BOM、触发词逻辑、Agent协作模式
-- 共享平台：GitHub + Gitee双源分发
+## 十、文档索引
+
+| 文档 | 路径 |
+|------|------|
+| 综合保护方案（Claude审核用） | docs\商标保护_实际身份背景_ClaudeCode审核用.md |
+| 商标法律评估终版 | docs\商标法律风险评估_v2.2_终版.md |
+| 商标申请正式提交包 | docs\商标申请代理文件_正式提交包.md |
+| 商标网在线提交指南 | docs\商标网在线提交操作指南.md |
+| 知识产权全景 | docs\商标保护范围分析_知识产权全景.md |
+| 实际情况版 | docs\商标注册_实际情况版_v1.md |
+| 三人共识策略 | docs\博图安装助手_三人共识策略方案_v1.0.md |
+| 产品策略审核 | docs\博图安装助手_产品策略审核文档_v3.md |
+| KB收录规则 | kb\收录规则_v1.md |
+| CSDN博文 | docs\csdn_blog_7种常见问题_v1.md |
